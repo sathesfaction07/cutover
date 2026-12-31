@@ -3,6 +3,7 @@ name = "cutover"
 version = "0.1.0"
 description = "Finds the programs a planned TLS change will cut off, with proof."
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = ["google-genai>=2.34"]
 
 [project.optional-dependencies]
