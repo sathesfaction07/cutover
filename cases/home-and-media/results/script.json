@@ -1,0 +1,187 @@
+{
+ "ha-android": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "app/src/main/kotlin/io/homeassistant/companion/android/HomeAssistantApplication.kt",
+     "line": 59,
+     "quote": "import okhttp3.OkHttpClient"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "jellyfin-tv": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "jellyfin-vue": {
+  "verdict": "connects",
+  "reason": "Node 24.24.0 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "24.24.0",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "packages/frontend/src/composables/apis.ts",
+     "line": 3,
+     "quote": "import { isCancel, type AxiosResponse, type RawAxiosRequestConfig } from 'axios';"
+    },
+    {
+     "file": "packaging/docker/Dockerfile",
+     "line": 3,
+     "quote": "FROM node:24-slim AS build"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "jellyfin-mpv-shim": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "gen_pkg.sh",
+     "line": 41,
+     "quote": "curl -s --head https://github.com/\"$1\"/releases/latest | \\"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "passwordless-java": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "java",
+   "version": "8",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "pom.xml",
+     "line": 41,
+     "quote": "<java.version>8</java.version>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "passwordless-nodejs": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "rollup.config.js",
+     "line": 12,
+     "quote": "external: ['axios'],"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "ha-cli": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "passman-extension": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/entrypoints/background/messages/nextcloudServerMessagingConnectorApi.ts",
+     "line": 38,
+     "quote": "const response = await fetch(message.data.url, message.data.init)"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "git-pull": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ }
+}

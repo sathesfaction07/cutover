@@ -1,0 +1,34 @@
+[
+ {
+  "program": "registration-client",
+  "what": "Its bundled Java 11.0.8, chain ending at the new root only",
+  "url": "https://valid.x2.test-certs.letsencrypt.org/",
+  "ok": false,
+  "as_expected": true,
+  "detail": "FAILED PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target"
+ },
+ {
+  "program": "registration-client",
+  "what": "Same Java, chain that also links to the older root",
+  "url": "https://letsencrypt.org/",
+  "ok": true,
+  "as_expected": true,
+  "detail": "OK HTTP 200 TLS_AES_128_GCM_SHA256"
+ },
+ {
+  "program": "registration-client",
+  "what": "Same Java, planned TLS 1.3 and key exchange settings, root installed",
+  "url": "https://localhost:50585/",
+  "ok": true,
+  "as_expected": true,
+  "detail": "OK HTTP 200 TLS_AES_256_GCM_SHA384; server saw ['TLSv1.3 secp384r1']"
+ },
+ {
+  "program": "authentication-demo-ui",
+  "what": "Certificate check switched off as in its code, on Java 11.0.8",
+  "url": "https://valid.x2.test-certs.letsencrypt.org/",
+  "ok": true,
+  "as_expected": true,
+  "detail": "OK HTTP 200 TLS_AES_128_GCM_SHA256"
+ }
+]

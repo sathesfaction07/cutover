@@ -1,0 +1,26 @@
+[project]
+name = "cutover"
+version = "0.1.0"
+description = "Finds the programs a planned TLS change will cut off, with proof."
+requires-python = ">=3.11"
+dependencies = ["google-genai>=2.34"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "cryptography"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cutover"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP017"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,492 @@
+{
+ "registration-client": {
+  "verdict": "breaks",
+  "reason": "It ships with Java 11.0.8, which does not trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "11.0.8",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "line": 73,
+     "quote": "public RestTemplate restTemplate() {",
+     "shows": "The application uses RestTemplate for network connections.",
+     "file": "registration/registration-services/src/main/java/io/mosip/registration/config/AppConfig.java"
+    },
+    {
+     "line": 78,
+     "file": "registration/pom.xml",
+     "shows": "The application is built for Java 11.",
+     "quote": "<maven.compiler.source>11</maven.compiler.source>"
+    },
+    {
+     "file": "registration/configure.sh",
+     "line": 85,
+     "shows": "The application bundles a Java 11 JRE.",
+     "quote": "wget \"${artifactory_url}/artifactory/libs-release-local/zulu11.41.23-ca-fx-jre11.0.8-win_x64.zip\" -O \"${work_dir}\"/zulu11.41.23-ca-fx-jre11.0.8-win_x64.zip"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 10,
+  "steps": [
+   "0 read_file {\"file\": \"registration/registration-services/src/main/java/io/mosip/registration/util/healthcheck/RegistrationAppHealthCheckUtil.java\"}",
+   "1 search {\"regex\": \"TrustManager\"}",
+   "2 search {\"files\": \"registration/registration-services/src/main/java/io/mosip/registration/util/healthcheck/RegistrationAppHealthCheckUtil.java\", \"regex\": \"TrustManager|",
+   "3 read_file {\"start\": 100, \"file\": \"registration/registration-services/src/main/java/io/mosip/registration/util/healthcheck/RegistrationAppHealthCheckUtil.java\"}",
+   "4 search {\"regex\": \"TrustManager|X509TrustManager\"}",
+   "5 search {\"regex\": \"SSLContext\"}",
+   "6 read_file {\"file\": \"registration/registration-services/src/main/java/io/mosip/registration/util/healthcheck/RegistrationAppHealthCheckUtil.java\", \"end\": 50}",
+   "7 search {\"regex\": \"TrustManager|X509TrustManager|SSLContext\"}",
+   "8 read_file {\"file\": \"registration/registration-services/src/main/java/io/mosip/registration/util/healthcheck/RegistrationAppHealthCheckUtil.java\", \"start\": 100}",
+   "9 submit_facts {\"stack\": \"java\", \"certificate_check\": \"on\", \"evidence\": [{\"line\": 73, \"quote\": \"public RestTemplate restTemplate() {\", \"shows\": \"The application uses RestTempl"
+  ]
+ },
+ "android-registration-client": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 9 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "28",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "quote": "import okhttp3.OkHttpClient;",
+     "line": 17,
+     "file": "android/clientmanager/src/main/java/io/mosip/registration/clientmanager/config/NetworkModule.java",
+     "shows": "The app uses OkHttpClient for networking."
+    },
+    {
+     "file": "android/clientmanager/src/main/java/io/mosip/registration/clientmanager/config/NetworkModule.java",
+     "shows": "The OkHttpClient is built without disabling certificate checks.",
+     "line": 73,
+     "quote": "return client.build();"
+    },
+    {
+     "shows": "The minimum Android API level is 28.",
+     "line": 72,
+     "quote": "minSdkVersion 28",
+     "file": "android/app/build.gradle"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"android/clientmanager/src/main/res/xml/network_security_config.xml\"}",
+   "1 read_file {\"file\": \"android/clientmanager/src/main/java/io/mosip/registration/clientmanager/config/NetworkModule.java\"}",
+   "2 submit_facts {\"connects\": true, \"certificate_check\": \"on\", \"evidence\": [{\"quote\": \"import okhttp3.OkHttpClient;\", \"line\": 17, \"file\": \"android/clientmanager/src/main/java/io"
+  ]
+ },
+ "inji-wallet": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 7 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "24",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "quote": "<uses-permission android:name=\"android.permission.INTERNET\" />",
+     "line": 21,
+     "file": "android/app/src/main/AndroidManifest.xml",
+     "shows": "The app requests internet permission."
+    },
+    {
+     "file": "shared/request.ts",
+     "quote": "response = await fetch(requestUrl, {",
+     "line": 48,
+     "shows": "The app uses the fetch API to make network requests."
+    },
+    {
+     "shows": "The minimum supported Android API level is 24.",
+     "quote": "minSdkVersion = 24",
+     "line": 6,
+     "file": "android/build.gradle"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 4,
+  "steps": [
+   "0 read_file {\"file\": \"android/app/src/debug/res/xml/network_security_config.xml\"}",
+   "1 list_files {\"pattern\": \"android/app/src/main/res/xml/network_security_config.xml\"}",
+   "2 read_file {\"file\": \"android/app/src/main/AndroidManifest.xml\"}",
+   "3 submit_facts {\"version\": \"24\", \"certificate_check\": \"on\", \"stack\": \"android\", \"connects\": true, \"version_kind\": \"minimum\", \"evidence\": [{\"quote\": \"<uses-permission android:n"
+  ]
+ },
+ "compliance-toolkit-ui": {
+  "verdict": "needs_test",
+  "reason": "Android's in-app browser must be tested on real versions.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "webview",
+   "version": "22",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "android/app/src/main/AndroidManifest.xml",
+     "quote": "<uses-permission android:name=\"android.permission.INTERNET\" />",
+     "shows": "The app requests internet permissions to make network connections.",
+     "line": 47
+    },
+    {
+     "line": 2,
+     "shows": "The minimum supported Android API level is 22.",
+     "file": "android/variables.gradle",
+     "quote": "minSdkVersion = 22"
+    },
+    {
+     "shows": "The application makes HTTPS requests to a remote server.",
+     "quote": "this.http.get(this.appConfig.SERVICES_BASE_URL + \"configs\",{ withCredentials: true }).subscribe(",
+     "file": "src/app/app-config.service.ts",
+     "line": 22
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"android/variables.gradle\"}",
+   "1 read_file {\"file\": \"android/app/src/main/AndroidManifest.xml\"}",
+   "2 submit_facts {\"evidence\": [{\"file\": \"android/app/src/main/AndroidManifest.xml\", \"quote\": \"<uses-permission android:name=\\\"android.permission.INTERNET\\\" />\", \"shows\": \"The ap"
+  ]
+ },
+ "mock-mds": {
+  "verdict": "needs_info",
+  "reason": "It accepts Java 21, which does not trust the new root. Ask which is used.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java",
+     "line": 2306,
+     "shows": "The program uses OkHttpClient to make network connections.",
+     "quote": "OkHttpClient client = new OkHttpClient();"
+    },
+    {
+     "line": 2318,
+     "file": "src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java",
+     "shows": "The program executes network requests.",
+     "quote": "Response response = client.newCall(requestInfo).execute();"
+    },
+    {
+     "file": "pom.xml",
+     "shows": "The program is a Java application targeting Java 21.",
+     "line": 17,
+     "quote": "<java.version>21</java.version>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 6,
+  "steps": [
+   "0 list_files {\"pattern\": \"src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java\"}",
+   "1 read_file {\"file\": \"src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java\"}",
+   "2 search {\"regex\": \"OkHttpClient\", \"files\": \"src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java\"}",
+   "3 read_file {\"start\": 2300, \"file\": \"src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java\", \"end\": 2340}",
+   "4 read_file {\"file\": \"pom.xml\"}",
+   "5 submit_facts {\"certificate_check\": \"on\", \"version_kind\": \"minimum\", \"evidence\": [{\"file\": \"src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java\", \"line\": 2306, \"s"
+  ]
+ },
+ "functional-tests": {
+  "verdict": "needs_info",
+  "reason": "It accepts Java 21, which does not trust the new root. Ask which is used.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "optional",
+   "evidence": [
+    {
+     "shows": "The program uses RestAssured with relaxedHTTPSValidation() which disables certificate checks for those connections.",
+     "file": "apitest-commons/src/main/java/io/mosip/testrig/apirig/utils/RestClient.java",
+     "line": 55,
+     "quote": "getResponse = given().cookie(builder.build()).relaxedHTTPSValidation().filter(RestAssuredPrettyLogger.getMaskingFilter()).when().get(url);"
+    },
+    {
+     "file": "apitest-commons/pom.xml",
+     "quote": "<maven.compiler.target>21</maven.compiler.target>",
+     "shows": "The program is a Java application targeting Java 21.",
+     "line": 42
+    },
+    {
+     "line": 33,
+     "file": "apitest-commons/src/main/java/io/mosip/testrig/apirig/utils/Encrypt.java",
+     "quote": "HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());",
+     "shows": "The program can configure a custom SSL socket factory, potentially bypassing certificate checks."
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 2,
+  "steps": [
+   "0 read_file {\"file\": \"apitest-commons/src/main/java/io/mosip/testrig/apirig/utils/Encrypt.java\"}",
+   "1 submit_facts {\"evidence\": [{\"shows\": \"The program uses RestAssured with relaxedHTTPSValidation() which disables certificate checks for those connections.\", \"file\": \"apitest-"
+  ]
+ },
+ "authentication-demo-ui": {
+  "verdict": "connects",
+  "reason": "Java 11 meets the new settings. Its certificate check is switched off.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "11",
+   "version_kind": "minimum",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "file": "authentication-demo-ui/pom.xml",
+     "quote": "<maven.compiler.source>11</maven.compiler.source>",
+     "line": 17,
+     "shows": "Java 11 runtime requirement"
+    },
+    {
+     "line": 986,
+     "file": "authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java",
+     "quote": "RestTemplate restTemplate = new RestTemplate();",
+     "shows": "RestTemplate used for HTTPS connections"
+    },
+    {
+     "quote": "HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());",
+     "shows": "Disables SSL certificate validation globally",
+     "line": 1053,
+     "file": "authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 read_file {\"start\": 1020, \"file\": \"authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java\", \"end\": 1050}",
+   "1 search {\"files\": \"authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java\", \"regex\": \"turnOffSslChecking\"}",
+   "2 read_file {\"end\": 1000, \"start\": 980, \"file\": \"authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java\"}",
+   "3 read_file {\"file\": \"authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java\", \"start\": 1049, \"end\": 1060}",
+   "4 submit_facts {\"stack\": \"java\", \"version\": \"11\", \"evidence\": [{\"file\": \"authentication-demo-ui/pom.xml\", \"quote\": \"<maven.compiler.source>11</maven.compiler.source>\", \"line\":"
+  ]
+ },
+ "print": {
+  "verdict": "connects",
+  "reason": "Java 21.0.13 meets the new settings.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21.0.13.1",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "quote": "import org.springframework.web.client.RestTemplate;",
+     "line": 19,
+     "shows": "The program uses Spring RestTemplate to make HTTP connections.",
+     "file": "src/main/java/io/mosip/print/util/RestApiClient.java"
+    },
+    {
+     "line": 36,
+     "file": "src/main/java/io/mosip/print/util/RestApiClient.java",
+     "shows": "The RestTemplate is used to make API calls.",
+     "quote": "private RestTemplate restTemplate;"
+    },
+    {
+     "line": 1,
+     "file": "Dockerfile",
+     "quote": "FROM eclipse-temurin:21-jre-alpine",
+     "shows": "The program runs on Java 21."
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 10,
+  "steps": [
+   "0 read_file {\"file\": \"src/main/java/io/mosip/print/util/RestApiClient.java\"}",
+   "1 search {\"regex\": \"selfTokenRestTemplate\"}",
+   "2 list_files {\"pattern\": \"src/main/java/io/mosip/print/config/*\"}",
+   "3 list_files {\"pattern\": \"src/main/java/io/mosip/print/*\"}",
+   "4 list_files {\"pattern\": \"src/main/java/io/mosip/print/config/*\"}",
+   "5 list_files {\"pattern\": \"src/main/java/io/mosip/print/configuration/*\"}",
+   "6 list_files {\"pattern\": \"src/main/java/io/mosip/print/util/*\"}",
+   "7 search {\"regex\": \"selfTokenRestTemplate\"}",
+   "8 search {\"regex\": \"Bean.*selfTokenRestTemplate\"}",
+   "9 submit_facts {\"certificate_check\": \"on\", \"connects\": true, \"version\": \"21\", \"version_kind\": \"minimum\", \"evidence\": [{\"quote\": \"import org.springframework.web.client.RestTemp"
+  ]
+ },
+ "partner-portal": {
+  "verdict": "connects",
+  "reason": "Current browsers trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "browser",
+   "version": "unknown",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The program uses axios to create an HTTP service for making network requests.",
+     "file": "src/services/HttpService.js",
+     "quote": "export const HttpService = axios.create({",
+     "line": 13
+    },
+    {
+     "quote": "baseURL: process.env.NODE_ENV !== 'production' ? '' : window._env_.REACT_APP_PARTNER_MANAGER_API_BASE_URL,",
+     "line": 15,
+     "file": "src/services/HttpService.js",
+     "shows": "The HTTP service connects to a remote API base URL."
+    },
+    {
+     "file": "Dockerfile",
+     "shows": "The build environment uses Node.js 21.7.3.",
+     "quote": "FROM node:21.7.3-alpine as build_pmp_uiv2",
+     "line": 1
+    },
+    {
+     "file": "Dockerfile",
+     "shows": "The runtime environment is an Nginx container. The application is a frontend website running in a browser.",
+     "line": 20,
+     "quote": "FROM nginx:1.29-alpine3.22-slim"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"Dockerfile\"}",
+   "1 read_file {\"file\": \"src/services/HttpService.js\"}",
+   "2 submit_facts {\"version\": \"unknown\", \"evidence\": [{\"shows\": \"The program uses axios to create an HTTP service for making network requests.\", \"file\": \"src/services/HttpService"
+  ]
+ },
+ "onboarding": {
+  "verdict": "connects",
+  "reason": "Node 20.10.0 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "20.10.0",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "line": 1,
+     "quote": "FROM node:lts-alpine3.17",
+     "file": "Dockerfile",
+     "shows": "The runtime is Node.js."
+    },
+    {
+     "shows": "The program uses curl to make HTTPS connections.",
+     "file": "certs/create-jwks.sh",
+     "quote": "curl $ADD_SSL_CURL -s -D - -o /dev/null -X \"POST\" \\",
+     "line": 17
+    },
+    {
+     "line": 13,
+     "shows": "The program uses newman to make HTTPS connections.",
+     "file": "default.sh",
+     "quote": "newman run onboarding.postman_collection.json --delay-request 2000 -e onboarding.postman_environment.json --bail \\"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 4,
+  "steps": [
+   "0 read_file {\"file\": \"Dockerfile\"}",
+   "1 read_file {\"file\": \"certs/create-jwks.sh\"}",
+   "2 read_file {\"file\": \"default.sh\"}",
+   "3 submit_facts {\"version\": \"20.10.0\", \"certificate_check\": \"on\", \"evidence\": [{\"line\": 1, \"quote\": \"FROM node:lts-alpine3.17\", \"file\": \"Dockerfile\", \"shows\": \"The runtime is N"
+  ]
+ },
+ "ble-verifier-sdk": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "android",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "package.json",
+     "line": 85,
+     "shows": "The library is a React Native module.",
+     "quote": "\"react-native\": \"*\""
+    },
+    {
+     "line": 6,
+     "shows": "The minimum supported Android API level.",
+     "file": "example/android/build.gradle",
+     "quote": "minSdkVersion = 21"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 9,
+  "steps": [
+   "0 list_files {\"pattern\": \"*\"}",
+   "1 read_file {\"file\": \"package.json\"}",
+   "2 search {\"regex\": \"https?://\"}",
+   "3 list_files {\"pattern\": \"src/*\"}",
+   "4 read_file {\"file\": \"src/verifier/VerifierService.ts\"}",
+   "5 read_file {\"file\": \"example/android/app/src/main/AndroidManifest.xml\"}",
+   "6 read_file {\"file\": \"example/android/app/build.gradle\"}",
+   "7 read_file {\"file\": \"example/android/build.gradle\"}",
+   "8 submit_facts {\"evidence\": [{\"file\": \"package.json\", \"line\": 85, \"shows\": \"The library is a React Native module.\", \"quote\": \"\\\"react-native\\\": \\\"*\\\"\"}, {\"line\": 6, \"shows\": \""
+  ]
+ },
+ "mobileid-sdk": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 5 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The library uses react-native-fs to download files from a remote URL, which initiates HTTPS connections.",
+     "quote": "let downloadRes: DownloadResult = await RNFS.downloadFile({\n    fromUrl: url,\n    toFile: toFile,\n  }).promise;",
+     "line": 81,
+     "file": "src/index.tsx"
+    },
+    {
+     "shows": "The minimum supported Android API level is 21.",
+     "quote": "MosipInjiFaceSdk_minSdkVersion=21",
+     "file": "android/gradle.properties",
+     "line": 2
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 list_files {\"pattern\": \"*\"}",
+   "1 read_file {\"file\": \"android/src/main/java/com/mosipinjifacesdk/MosipInjiFaceSdkModule.java\"}",
+   "2 read_file {\"file\": \"src/index.tsx\"}",
+   "3 read_file {\"file\": \"package.json\"}",
+   "4 submit_facts {\"certificate_check\": \"on\", \"version\": \"21\", \"version_kind\": \"minimum\", \"stack\": \"android\", \"evidence\": [{\"shows\": \"The library uses react-native-fs to download"
+  ]
+ }
+}

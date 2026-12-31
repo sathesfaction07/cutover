@@ -1,0 +1,353 @@
+{
+ "ha-android": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 7 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "24",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "line": 19,
+     "shows": "The app uses OkHttpClient for network connections.",
+     "quote": "import okhttp3.OkHttpClient",
+     "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/data/HomeAssistantApis.kt"
+    },
+    {
+     "file": "gradle/libs.versions.toml",
+     "quote": "androidSdk-min = \"24\"",
+     "shows": "The minimum supported Android API level is 24.",
+     "line": 12
+    },
+    {
+     "shows": "The app uses the system's certificate store for validation.",
+     "line": 8,
+     "file": "app/src/main/res/xml/network_security_config.xml",
+     "quote": "<certificates src=\"system\"/>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 7,
+  "steps": [
+   "0 read_file {\"file\": \"app/build.gradle.kts\"}",
+   "1 read_file {\"file\": \"build-logic/convention/src/main/kotlin/io/homeassistant/companion/android/AndroidApplicationConventionPlugin.kt\"}",
+   "2 list_files {\"pattern\": \"build-logic/convention/src/main/kotlin/*\"}",
+   "3 read_file {\"file\": \"build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt\"}",
+   "4 read_file {\"file\": \"build-logic/convention/src/main/kotlin/AndroidCommonConventionPlugin.kt\"}",
+   "5 read_file {\"file\": \"gradle/libs.versions.toml\"}",
+   "6 submit_facts {\"version\": \"24\", \"evidence\": [{\"line\": 19, \"shows\": \"The app uses OkHttpClient for network connections.\", \"quote\": \"import okhttp3.OkHttpClient\", \"file\": \"comm"
+  ]
+ },
+ "jellyfin-tv": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 7 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "24",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The app opens HTTPS connections to a remote server.",
+     "quote": "val connection = URL(url).openConnection() as HttpURLConnection",
+     "file": "app/src/main/java/org/jellyfin/androidtv/telemetry/TelemetryService.kt",
+     "line": 69
+    },
+    {
+     "file": "gradle/libs.versions.toml",
+     "line": 8,
+     "shows": "The minimum supported Android API level is 24.",
+     "quote": "android-minSdk = \"24\""
+    },
+    {
+     "quote": "<certificates src=\"system\" />",
+     "file": "app/src/main/res/xml/network_security_config.xml",
+     "line": 5,
+     "shows": "The app uses the system's trust anchors for certificate validation."
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"app/src/main/res/xml/network_security_config.xml\"}",
+   "1 read_file {\"file\": \"gradle/libs.versions.toml\"}",
+   "2 submit_facts {\"certificate_check\": \"on\", \"version\": \"24\", \"evidence\": [{\"shows\": \"The app opens HTTPS connections to a remote server.\", \"quote\": \"val connection = URL(url).o"
+  ]
+ },
+ "jellyfin-vue": {
+  "verdict": "connects",
+  "reason": "Current browsers trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "browser",
+   "version": "24.24.0",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "packages/frontend/src/plugins/remote/axios.ts",
+     "quote": "public readonly instance = axios.create();",
+     "shows": "The application uses Axios to make HTTP requests.",
+     "line": 14
+    },
+    {
+     "file": "packages/frontend/src/utils/external-config.ts",
+     "line": 56,
+     "shows": "The application uses the browser's fetch API to make HTTP requests.",
+     "quote": "await fetch('config.json', { cache: 'no-store' })"
+    },
+    {
+     "quote": "FROM node:24-slim AS build",
+     "shows": "The application is a Node.js application.",
+     "line": 3,
+     "file": "packaging/docker/Dockerfile"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"packages/frontend/src/plugins/remote/axios.ts\"}",
+   "1 read_file {\"file\": \"packages/frontend/src/utils/external-config.ts\"}",
+   "2 submit_facts {\"version\": \"24.24.0\", \"connects\": true, \"version_kind\": \"exact\", \"certificate_check\": \"on\", \"evidence\": [{\"file\": \"packages/frontend/src/plugins/remote/axios.t"
+  ]
+ },
+ "jellyfin-mpv-shim": {
+  "verdict": "needs_test",
+  "reason": "There is no rule for this kind of program yet.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "other",
+   "version": "3.9",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "quote": "def server_tls():\n    \"\"\"``(verify, cert)`` for a request to a Jellyfin server, as `requests`\n    takes them: ``verify`` False under ``ignore_ssl_cert``, else the\n    ``tls_server_ca`` bundle, else True (the system store); ``cert`` the\n    client certificate, or None.",
+     "line": 164,
+     "file": "jellyfin_mpv_shim/utils.py",
+     "shows": "The program checks the server certificate by default, using the system store or a configured CA."
+    },
+    {
+     "shows": "The program makes HTTPS connections to a remote server using the requests library.",
+     "file": "jellyfin_mpv_shim/mpvtk_browser/cast.py",
+     "line": 177,
+     "quote": "r = requests.get(url, timeout=timeout, verify=verify, cert=cert)"
+    },
+    {
+     "line": 12,
+     "shows": "The program requires Python 3.9 or higher.",
+     "quote": "requires-python = \">=3.9\"",
+     "file": "pyproject.toml"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 7,
+  "steps": [
+   "0 search {\"regex\": \"verify=\"}",
+   "1 read_file {\"end\": 40, \"start\": 1, \"file\": \"jellyfin_mpv_shim/clients.py\"}",
+   "2 search {\"regex\": \"apply_server_tls\"}",
+   "3 read_file {\"end\": 200, \"file\": \"jellyfin_mpv_shim/utils.py\", \"start\": 180}",
+   "4 read_file {\"end\": 180, \"file\": \"jellyfin_mpv_shim/utils.py\", \"start\": 150}",
+   "5 read_file {\"start\": 1, \"end\": 20, \"file\": \"pyproject.toml\"}",
+   "6 submit_facts {\"evidence\": [{\"quote\": \"def server_tls():\\n    \\\"\\\"\\\"``(verify, cert)`` for a request to a Jellyfin server, as `requests`\\n    takes them: ``verify`` False und"
+  ]
+ },
+ "passwordless-java": {
+  "verdict": "needs_info",
+  "reason": "It accepts Java 8, which has no TLS 1.3 and does not trust the new root. Ask which is used.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "8",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The program makes HTTPS requests to a remote server.",
+     "quote": "passwordlessHttpClient.sendRequest(request, null);",
+     "line": 29,
+     "file": "src/main/java/com/bitwarden/passwordless/PasswordlessClientImpl.java"
+    },
+    {
+     "line": 41,
+     "file": "pom.xml",
+     "shows": "The program is a Java library targeting Java 8.",
+     "quote": "<java.version>8</java.version>"
+    },
+    {
+     "shows": "The program uses Apache HttpClient 5 to make connections.",
+     "file": "src/main/java/com/bitwarden/passwordless/PasswordlessClientBuilder.java",
+     "line": 126,
+     "quote": "httpClient = HttpClientBuilder.create()"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 read_file {\"file\": \"src/main/java/com/bitwarden/passwordless/PasswordlessHttpClient.java\"}",
+   "1 read_file {\"file\": \"src/main/java/com/bitwarden/passwordless/PasswordlessClientBuilder.java\"}",
+   "2 read_file {\"end\": 135, \"file\": \"src/main/java/com/bitwarden/passwordless/PasswordlessClientBuilder.java\", \"start\": 120}",
+   "3 read_file {\"file\": \"pom.xml\"}",
+   "4 submit_facts {\"certificate_check\": \"on\", \"version_kind\": \"minimum\", \"stack\": \"java\", \"evidence\": [{\"shows\": \"The program makes HTTPS requests to a remote server.\", \"quote\": "
+  ]
+ },
+ "passwordless-nodejs": {
+  "verdict": "needs_test",
+  "reason": "Node 18.0 may lack the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "18.0",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The program uses axios to create an HTTP client.",
+     "line": 27,
+     "file": "src/PasswordlessClient.ts",
+     "quote": "this._httpClient = axios.create({"
+    },
+    {
+     "line": 28,
+     "shows": "The program connects to a remote HTTPS server.",
+     "file": "src/PasswordlessClient.ts",
+     "quote": "baseURL: options?.baseUrl || \"https://v4.passwordless.dev\","
+    },
+    {
+     "line": 67,
+     "shows": "The program requires Node.js version 18.0 or higher.",
+     "quote": "\"node\": \">=18.0\"",
+     "file": "package.json"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"package.json\"}",
+   "1 read_file {\"file\": \"src/PasswordlessClient.ts\"}",
+   "2 submit_facts {\"evidence\": [{\"shows\": \"The program uses axios to create an HTTP client.\", \"line\": 27, \"file\": \"src/PasswordlessClient.ts\", \"quote\": \"this._httpClient = axios."
+  ]
+ },
+ "ha-cli": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "1.26.0",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "line": 24,
+     "shows": "The program explicitly rejects HTTPS connections.",
+     "quote": "if req.URL.Scheme != \"http\" {\n\t\treturn nil, fmt.Errorf(\"unsupported protocol scheme %q, the endpoint has to be plain HTTP or a Unix socket\", req.URL.Scheme)\n\t}",
+     "file": "client/transport.go"
+    },
+    {
+     "quote": "// This is used instead of http.Client, as http.Transport links TLS and HTTP/2\n// support into the binary even if it is never used. The Supervisor API is\n// plain HTTP/1.1, so the request is written to the connection directly.",
+     "line": 18,
+     "shows": "The program avoids TLS entirely.",
+     "file": "client/transport.go"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 list_files {\"pattern\": \"*go.mod*\"}",
+   "1 read_file {\"file\": \"go.mod\"}",
+   "2 search {\"regex\": \"http|https|tls|transport|dial|certificate|InsecureSkipVerify\"}",
+   "3 read_file {\"file\": \"client/transport.go\"}",
+   "4 submit_facts {\"certificate_check\": \"on\", \"stack\": \"none\", \"connects\": false, \"version\": \"1.26.0\", \"version_kind\": \"minimum\", \"evidence\": [{\"line\": 24, \"shows\": \"The program "
+  ]
+ },
+ "passman-extension": {
+  "verdict": "connects",
+  "reason": "Current browsers trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "browser",
+   "version": "0",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/entrypoints/background/messages/nextcloudServerMessagingConnectorApi.ts",
+     "line": 38,
+     "quote": "const response = await fetch(message.data.url, message.data.init)",
+     "shows": "The program uses the browser's fetch API to make network requests."
+    },
+    {
+     "quote": "const response = await fetch(message.data.url, message.data.init)",
+     "line": 38,
+     "shows": "The browser's fetch API performs standard certificate validation.",
+     "file": "src/entrypoints/background/messages/nextcloudServerMessagingConnectorApi.ts"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 list_files {\"pattern\": \"src/**/*\"}",
+   "1 read_file {\"file\": \"src/entrypoints/background/messages/nextcloudServerMessagingConnectorApi.ts\"}",
+   "2 submit_facts {\"stack\": \"browser\", \"certificate_check\": \"on\", \"connects\": true, \"version\": \"0\", \"evidence\": [{\"file\": \"src/entrypoints/background/messages/nextcloudServerMess"
+  ]
+ },
+ "git-pull": {
+  "verdict": "needs_test",
+  "reason": "There is no rule for this kind of program yet.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "other",
+   "version": "3.24-2026.12.0",
+   "version_kind": "exact",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "shows": "Disables SSH host key checking, which is the equivalent of ignoring certificate/host verification for SSH.",
+     "quote": "echo \"    StrictHostKeyChecking no\"",
+     "line": 31,
+     "file": "git_pull/data/run.sh"
+    },
+    {
+     "quote": "if ! git clone \"$REPOSITORY\" \"$CLONE_DIR\"; then",
+     "line": 52,
+     "file": "git_pull/data/run.sh",
+     "shows": "The program uses git to clone a repository, which opens network connections."
+    },
+    {
+     "quote": "ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24-2026.12.0@sha256:79952bf1e1155b2b2480898792a3168a133bc4c094ed5c0bf343fc2a0d06f858",
+     "shows": "The runtime is based on a specific Home Assistant base image.",
+     "file": "git_pull/Dockerfile",
+     "line": 2
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 3,
+  "steps": [
+   "0 read_file {\"file\": \"git_pull/Dockerfile\"}",
+   "1 read_file {\"file\": \"git_pull/data/run.sh\"}",
+   "2 submit_facts {\"certificate_check\": \"off\", \"version_kind\": \"exact\", \"connects\": true, \"stack\": \"other\", \"version\": \"3.24-2026.12.0\", \"evidence\": [{\"shows\": \"Disables SSH host"
+  ]
+ }
+}

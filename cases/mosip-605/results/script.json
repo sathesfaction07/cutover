@@ -1,0 +1,329 @@
+{
+ "registration-client": {
+  "verdict": "breaks",
+  "reason": "It ships with Java 9.0.4, which has no TLS 1.3 and does not trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "9.0.4",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "registration/registration-services/src/main/java/io/mosip/registration/config/AppConfig.java",
+     "line": 74,
+     "quote": "return new RestTemplate();"
+    },
+    {
+     "file": "install-jdk.sh",
+     "line": 197,
+     "quote": "9) url=\"${DOWNLOAD}/GA/jdk9/9.0.4/binaries/openjdk-9.0.4_${os}_bin.tar.gz\"; return;;"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "android-registration-client": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 9 has TLS 1.3 off by default.",
+  "source": "https://developer.android.com/about/versions/10/behavior-changes-all",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "28",
+   "version_kind": "minimum",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "file": "android/clientmanager/src/main/java/io/mosip/registration/clientmanager/config/NetworkModule.java",
+     "line": 17,
+     "quote": "import okhttp3.OkHttpClient;"
+    },
+    {
+     "file": "ui-test/src/main/java/regclient/api/CommonLibrary.java",
+     "line": 75,
+     "quote": "Response getResponse = given().cookie(builder.build()).relaxedHTTPSValidation().log().all().when().get(url);"
+    },
+    {
+     "file": "android/app/build.gradle",
+     "line": 72,
+     "quote": "minSdkVersion 28"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "inji-wallet": {
+  "verdict": "breaks_on_some",
+  "reason": "Android 7 to 13 does not trust the new root.",
+  "source": "https://android.googlesource.com/platform/system/ca-certificates/",
+  "facts": {
+   "connects": true,
+   "stack": "android",
+   "version": "24",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "shared/openId4VCI/TokenService.ts",
+     "line": 44,
+     "quote": "return await fetch(tokenEndpoint, {"
+    },
+    {
+     "file": "android/build.gradle",
+     "line": 6,
+     "quote": "minSdkVersion = 24"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "compliance-toolkit-ui": {
+  "verdict": "needs_test",
+  "reason": "Android's in-app browser must be tested on real versions.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "webview",
+   "version": "22",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/app/app-config.service.ts",
+     "line": 15,
+     "quote": "this.appConfig = await this.http.get('./assets/config.json').toPromise();"
+    },
+    {
+     "file": "android/variables.gradle",
+     "line": 2,
+     "quote": "minSdkVersion = 22"
+    },
+    {
+     "file": "package.json",
+     "line": 24,
+     "quote": "\"@capacitor/android\": \"^4.6.1\","
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "mock-mds": {
+  "verdict": "needs_info",
+  "reason": "It accepts Java 21, which does not trust the new root. Ask which is used.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/main/java/io/mosip/mock/sbi/service/SBIServiceResponse.java",
+     "line": 34,
+     "quote": "import okhttp3.OkHttpClient;"
+    },
+    {
+     "file": "pom.xml",
+     "line": 17,
+     "quote": "<java.version>21</java.version>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "functional-tests": {
+  "verdict": "connects",
+  "reason": "Java 21 meets the new settings.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "file": "apitest-commons/src/main/java/io/mosip/testrig/apirig/utils/Encrypt.java",
+     "line": 10,
+     "quote": "import javax.net.ssl.HttpsURLConnection;"
+    },
+    {
+     "file": "apitest-commons/src/main/java/io/mosip/testrig/apirig/utils/Encrypt.java",
+     "line": 32,
+     "quote": "sc.init(null, UNQUESTIONING_TRUST_MANAGER, null);"
+    },
+    {
+     "file": "apitest-commons/pom.xml",
+     "line": 43,
+     "quote": "<maven.compiler.source>21</maven.compiler.source>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "authentication-demo-ui": {
+  "verdict": "connects",
+  "reason": "Java 11 meets the new settings.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "11",
+   "version_kind": "minimum",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "file": "authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java",
+     "line": 50,
+     "quote": "import javax.net.ssl.HttpsURLConnection;"
+    },
+    {
+     "file": "authentication-demo-ui/src/main/java/io/mosip/authentication/demo/service/IdaController.java",
+     "line": 1030,
+     "quote": "private static final TrustManager[] UNQUESTIONING_TRUST_MANAGER = new TrustManager[] { new X509TrustManager() {"
+    },
+    {
+     "file": "authentication-demo-ui/pom.xml",
+     "line": 17,
+     "quote": "<maven.compiler.source>11</maven.compiler.source>"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "print": {
+  "verdict": "connects",
+  "reason": "Java 21.0.13 meets the new settings.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "java",
+   "version": "21.0.13.1",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/main/java/io/mosip/print/util/RestApiClient.java",
+     "line": 36,
+     "quote": "private RestTemplate restTemplate;"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "quote": "FROM eclipse-temurin:21-jre-alpine"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "partner-portal": {
+  "verdict": "connects",
+  "reason": "Current browsers trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "browser",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/services/HttpService.js",
+     "line": 1,
+     "quote": "import axios from 'axios';"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "quote": "FROM node:21.7.3-alpine as build_pmp_uiv2"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 20,
+     "quote": "FROM nginx:1.29-alpine3.22-slim"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "onboarding": {
+  "verdict": "connects",
+  "reason": "Node 20.10.0 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "20.10.0",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "default.sh",
+     "line": 13,
+     "quote": "newman run onboarding.postman_collection.json --delay-request 2000 -e onboarding.postman_environment.json --bail \\"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "quote": "FROM node:lts-alpine3.17"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "ble-verifier-sdk": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "mobileid-sdk": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ }
+}

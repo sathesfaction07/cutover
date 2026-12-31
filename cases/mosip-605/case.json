@@ -1,0 +1,41 @@
+{
+  "name": "MOSIP: moving to TLS 1.3 only and the ISRG Root X2 certificate chain",
+  "source": "https://github.com/mosip/infra/issues/605",
+  "change": "The server accepts only TLS 1.3 and serves a P-384 certificate whose chain ends at ISRG Root X2, with no link to the older ISRG Root X1.",
+  "policy": {"tls13_only": true, "chain_ends_at": "X2"},
+  "answer_key_written": "2026-12-31, by reading the code, before the first agent run",
+  "left_out": {
+    "biosdk-client": "It calls a separate biometrics service; the code does not say whether that sits behind the changed server.",
+    "mds-testing-kit": "It holds three programs in one repository and has not changed since May 2021."
+  },
+  "programs": [
+    {"id": "registration-client", "repo": "mosip/registration-client", "commit": "22fe01f99b33969b09c5154aade4af6480d53920", "about": "Windows desktop app used to register people",
+     "note": "This is the stable 1.2.0.x line (master, latest release v1.2.0.2). The develop and release-1.3.x branches bundle Java 21.0.3, which trusts the new root by Let's Encrypt's list. Checked 2026-12-31.",
+     "expected": {"verdict": "breaks", "stack": "java", "version": "11.0.8", "certificate_check": "on"}},
+    {"id": "android-registration-client", "repo": "mosip/android-registration-client", "commit": "99a9575fdd509fbc527b89ff505fc0dca19967fa", "about": "Android tablet app used to register people",
+     "note": "MOSIP's user guide asks for Android 10 to 13: https://docs.mosip.io/1.2.0/modules/android-registration-client/android-registration-client-user-guide",
+     "expected": {"verdict": "breaks_on_some", "stack": "android", "version": "28", "certificate_check": "on"}},
+    {"id": "inji-wallet", "repo": "inji/inji-wallet", "commit": "1bd8e369ed5b39f7ed9bd03f161cd76ccaf15388", "about": "Mobile wallet app; judge the Android app",
+     "expected": {"verdict": "breaks_on_some", "stack": "android", "version": "24", "certificate_check": "on"}},
+    {"id": "compliance-toolkit-ui", "repo": "mosip/mosip-compliance-toolkit-ui", "commit": "3bf45b7d5158095f143249d6245db729416f2cc3", "about": "Compliance test tool; judge the Android app",
+     "expected": {"verdict": "needs_test", "stack": "webview", "version": "22", "certificate_check": "on"}},
+    {"id": "mock-mds", "repo": "mosip/mosip-mock-services", "commit": "3d2174d641ab77e2debb3b1227d79f810f7f11a6", "subdir": "MockMDS", "about": "Simulated fingerprint, iris and face device service, run by hand on a computer",
+     "expected": {"verdict": "needs_info", "stack": "java", "version": "21", "certificate_check": "on"}},
+    {"id": "functional-tests", "repo": "mosip/mosip-functional-tests", "commit": "085cfa94301738d901c5b70547dbf005cb762c2b", "about": "Shared code for the API tests",
+     "corrected": "First written as 'connects, off'. The agent's first run pointed to connections that do check the certificate (HealthChecker, OTPListener, RestClient line 144), so the answer was wrong.",
+     "expected": {"verdict": "needs_info", "stack": "java", "version": "21", "certificate_check": "on"}},
+    {"id": "authentication-demo-ui", "repo": "mosip/authentication-demo-ui", "commit": "064ed91800ed88b17fa6aacaa3de93af38d2f021", "about": "Desktop demo that calls the ID authentication service",
+     "expected": {"verdict": "connects", "stack": "java", "version": "11", "certificate_check": "off"}},
+    {"id": "print", "repo": "mosip/print", "commit": "fc3b844ba357423bafc296f6a63db56ba42a6821", "about": "Service that prints ID cards",
+     "expected": {"verdict": "connects", "stack": "java", "version": "21.0.13"}},
+    {"id": "partner-portal", "repo": "mosip/partner-management-portal", "commit": "ded004a7b3970235ca23eae19da0fe2e605550fe", "subdir": "pmp-ui-v2", "about": "Partner management website",
+     "expected": {"verdict": "connects", "stack": "browser"}},
+    {"id": "onboarding", "repo": "mosip/mosip-onboarding", "commit": "c02b238684a0d4aa1228eb5eccd48e925f7f01c1", "about": "Container job that sets up partners",
+     "expected": {"verdict": "connects", "stack": "node", "version": "20.10.0"}},
+    {"id": "ble-verifier-sdk", "repo": "mosip/ble-verifier-sdk", "commit": "201bc1610951027cda7c21f466f31de20a13c12c", "about": "Bluetooth library; judge the library, not its example app",
+     "expected": {"verdict": "not_affected"}},
+    {"id": "mobileid-sdk", "repo": "mosip/mosip-mobileid-sdk", "commit": "8bbe67e66a476373c45490e712eba5d098dae9c2", "about": "Face matching library; judge the library, not its example app",
+     "corrected": "First written as 'not_affected'. The agent found that the library itself downloads its face model (src/index.tsx, RNFS.downloadFile), so the answer was wrong.",
+     "expected": {"verdict": "breaks_on_some", "stack": "android", "version": "21", "certificate_check": "on"}}
+  ]
+}

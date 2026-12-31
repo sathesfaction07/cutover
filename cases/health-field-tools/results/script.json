@@ -1,0 +1,236 @@
+{
+ "odk-collect": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "collect_app/src/main/java/org/odk/collect/android/instancemanagement/send/OpenRosaServerInstanceUploader.kt",
+     "line": 25,
+     "quote": "import javax.net.ssl.HttpsURLConnection"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "dhis2-capture": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "scripts/browserstackLandscape.sh",
+     "line": 7,
+     "quote": "upload_app_response=\"$(curl -u $BROWSERSTACK_USR:$BROWSERSTACK_PSW -X POST https://api-cloud.browserstack.com/app-automate/upload -F file=@$app_apk_path)\""
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "cht-android": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "android",
+   "version": "21",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "build.gradle",
+     "line": 123,
+     "quote": "minSdkVersion 21 // Android 5.0"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "cht-couch2pg": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "Dockerfile",
+     "line": 3,
+     "quote": "FROM node:$node_version-buster-slim as base_couch2pg_build"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "openmrs-sync2": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "api/src/main/java/org/openmrs/module/sync2/api/service/impl/SyncRequestWrapperServiceImpl.java",
+     "line": 104,
+     "quote": "RestTemplate restTemplate = new RestTemplate();"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "pyodk": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "cht-user-management": {
+  "verdict": "connects",
+  "reason": "Node 20.20.2 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "20.20.2",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/lib/cht-api.ts",
+     "line": 2,
+     "quote": "import { AxiosInstance } from 'axios';"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "quote": "FROM node:20-alpine"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "test-data-generator": {
+  "verdict": "connects",
+  "reason": "Node 20.20.2 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "20.20.2",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "src/doc-writer.ts",
+     "line": 13,
+     "quote": "const response = await fetch(path, {"
+    },
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "quote": "FROM node:20-slim"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "odk-central-frontend": {
+  "verdict": "needs_info",
+  "reason": "How it connects is unknown.",
+  "source": "",
+  "facts": {
+   "connects": true,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "file": "apps/central/src/composables/request.js",
+     "line": 28,
+     "quote": "request() accepts all the options that axios.request() does. It also accepts the"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "odk-validate": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ },
+ "javarosa": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "",
+   "version_kind": "unknown",
+   "certificate_check": "on",
+   "evidence": []
+  },
+  "problems": [],
+  "model_calls": 0,
+  "steps": []
+ }
+}
