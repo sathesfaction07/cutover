@@ -24,6 +24,8 @@ The 1.3 beta of the desktop app ships Java 21.0.3, which trusts the new root by 
 
 Full report: [cases/mosip-605/REPORT.md](cases/mosip-605/REPORT.md)
 
+The finding was [posted on MOSIP's issue](https://github.com/mosip/infra/issues/605#issuecomment-8250277554) on 31 December 2026. They have not confirmed it yet.
+
 ## How it works
 
 1. **Code gathers clues:** fixed searches for runtimes, connections and certificate checks, plus the exact version inside container images.

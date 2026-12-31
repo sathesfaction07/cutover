@@ -1,4 +1,8 @@
-# Draft for MOSIP infra issue 605 (not sent)
+# Note for MOSIP infra issue 605
+
+Posted on 31 December 2026: [the comment](https://github.com/mosip/infra/issues/605#issuecomment-8250277554). The text below is what was posted. MOSIP has not confirmed it.
+
+---
 
 > For the open item "Non-browser clients … are listed and confirmed to work with TLS 1.3, P-384 and the ISRG Root X2 chain".
 
