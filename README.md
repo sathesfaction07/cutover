@@ -1,5 +1,7 @@
 # Cutover
 
+[![test](https://github.com/sathesfaction07/cutover/actions/workflows/test.yml/badge.svg)](https://github.com/sathesfaction07/cutover/actions/workflows/test.yml)
+
 **You're about to change your server's encryption settings. Which programs will stop connecting?**
 
 Cutover reads the public code of each program that connects to a server and works out whether it will survive the change. It gives a verdict for each one, with the lines of code behind it.
@@ -67,9 +69,16 @@ python -m cutover agent  cases/mosip-605      # needs GEMINI_API_KEY
 python -m cutover score  cases/mosip-605
 python -m cutover report cases/mosip-605
 pytest
+python checks/replay.py cases/mosip-605      # checks the published results again, no key needed
 ```
 
 The lab test's steps are at the top of [lab/run_lab.py](lab/run_lab.py).
+
+## Checked automatically
+
+- **On every change:** the tests run on Linux and Windows. The 32 programs are downloaded again, the plain script has to give the same answers, and every quote the agent gave still has to be in the file it names.
+- **When the lab changes, or on request:** the Java that MOSIP's desktop app ships with is run against Let's Encrypt's test site.
+- **Not repeated:** the AI agent's own run, because it needs a key, and looking up versions inside container images, because images are rebuilt. The saved answers are used instead.
 
 ## Limits
 

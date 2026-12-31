@@ -1,0 +1,39 @@
+# Runs the Java that MOSIP's desktop app ships with against Let's Encrypt's public test site.
+# It depends on two outside websites, so it is kept apart from the tests.
+name: lab
+
+on:
+  push:
+    branches: [main]
+    paths: ["lab/**", ".github/workflows/lab.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java-11-0-8:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      JRE: zulu11.41.23-ca-fx-jre11.0.8-win_x64
+      JRE_SHA256: fda266e6cce0a00d0cdb796d8908d1b793c255fe7adce11021d02ab6e68d0a9f
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install cryptography
+      - name: Get the Java that the app ships with
+        run: |
+          curl -fsSL --retry 3 -o jre.zip "https://cdn.azul.com/zulu/bin/$JRE.zip"
+          echo "$JRE_SHA256 *jre.zip" | sha256sum -c
+          unzip -q jre.zip
+      - run: python lab/run_lab.py --jre "$JRE" --out lab-result.json

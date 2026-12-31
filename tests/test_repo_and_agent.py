@@ -151,3 +151,33 @@ def test_exact_versions_are_read_from_the_quoted_line():
     assert sharp("FROM node:20 as build", "20", "java", "NODE_VERSION=20.1.0") == ("20", "minimum")
     assert sharp("<java.version>21</java.version>", "21") == ("21", "minimum")
     assert sharp("wget jre11.0.8.zip", "17") == ("17", "minimum")
+
+
+def _right(name: str) -> dict[str, int]:
+    case = json.loads((CASES / name / "case.json").read_text("utf-8"))
+    out = {"n": len(case["programs"])}
+    for who in ("script", "agent"):
+        saved = json.loads((CASES / name / "results" / f"{who}.json").read_text("utf-8"))
+        ok = [cli.matches(p["expected"], saved[p["id"]])["verdict"] for p in case["programs"]]
+        out[who] = sum(ok)
+    return out
+
+
+def test_the_readme_gives_the_saved_scores():
+    readme = (CASES.parent / "README.md").read_text("utf-8")
+    built_on, a, b = (_right(c) for c in ("mosip-605", "health-field-tools", "home-and-media"))
+    unseen = {k: a[k] + b[k] for k in a}
+    for row, r in (("MOSIP: 12 programs", built_on), ("**Unseen: 20 programs", unseen)):
+        line = next(x for x in readme.splitlines() if x.startswith(f"| {row}"))
+        cells = [c.strip(" *") for c in line.strip("|").split("|")]
+        assert cells[1:] == [f"{r['script']} of {r['n']}", f"{r['agent']} of {r['n']}"]
+
+
+@pytest.mark.parametrize("name", ["mosip-605", "health-field-tools", "home-and-media"])
+def test_the_reports_match_the_saved_answers(name):
+    results = CASES / name / "results"
+    lab = results / "lab.json"
+    proofs = json.loads(lab.read_text("utf-8")) if lab.exists() else []
+    answers = json.loads((results / "agent.json").read_text("utf-8"))
+    text = cli.report(json.loads((CASES / name / "case.json").read_text("utf-8")), answers, proofs)
+    assert text == (CASES / name / "REPORT.md").read_text("utf-8")
