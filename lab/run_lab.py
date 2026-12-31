@@ -47,7 +47,9 @@ def make_cert(folder: Path) -> None:
 
 
 class _Server(HTTPServer):
-    seen: list = []
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.seen: list = []
 
     def get_request(self):
         sock, addr = super().get_request()
@@ -66,10 +68,10 @@ class _Hello(BaseHTTPRequestHandler):
         pass
 
 
-def policy_server(folder: Path) -> _Server:
+def policy_server(folder: Path, groups: str = GROUPS) -> _Server:
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_3
-    ctx.set_groups(GROUPS)
+    ctx.set_groups(groups)
     ctx.load_cert_chain(folder / "cert.pem", folder / "key.pem")
     server = _Server(("127.0.0.1", 0), _Hello)
     server.socket = ctx.wrap_socket(server.socket, server_side=True)

@@ -1,0 +1,116 @@
+[
+ {
+  "kind": "java",
+  "version": "zulu-11.0.8",
+  "url": "https://cdn.azul.com/zulu/bin/zulu11.41.23-ca-fx-jre11.0.8-win_x64.zip",
+  "sha256": "fda266e6cce0a00d0cdb796d8908d1b793c255fe7adce11021d02ab6e68d0a9f"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-17.0.21.1+2",
+  "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip",
+  "sha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-21.0.13.1+2",
+  "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+  "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-25.0.4.1+1",
+  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jre_x64_windows_hotspot_25.0.4.1_1.zip",
+  "sha256": "4c95451cea98556def2c54f7782933f52a26d4a36bd85e1d59f0364464828b07"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-25.0.5.1+2",
+  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_windows_hotspot_25.0.5.1_2.zip",
+  "sha256": "3260a1b9899f30ac80d737daafc053042c525249f52d066101fbf81d78d73f25"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-26.0.2.1+1",
+  "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jre_x64_windows_hotspot_26.0.2.1_1.zip",
+  "sha256": "b2abd775b612d718a7b0893c59673a96cf6a46179834efd1752ca17efe554ed1"
+ },
+ {
+  "kind": "java",
+  "version": "jdk-27.0.1.1+4",
+  "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jre_x64_windows_hotspot_27.0.1.1_4.zip",
+  "sha256": "422b8f88a4bcb3a174fe5b4ff755c0532b26d98d11f2f67cb6349359880ca7a7"
+ },
+ {
+  "kind": "node",
+  "version": "20.10.0",
+  "url": "https://nodejs.org/dist/v20.10.0/node-v20.10.0-win-x64.zip",
+  "sha256": "e5b861814a97e28ae7ac06a34e88fd5e0565b447d270c26e20b5ef60bf0aaaf9"
+ },
+ {
+  "kind": "node",
+  "version": "20.20.2",
+  "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-win-x64.zip",
+  "sha256": "dc3700fdd57a63eedb8fd7e3c7baaa32e6a740a1b904167ff4204bc68ed8bf77"
+ },
+ {
+  "kind": "node",
+  "version": "22.19.0",
+  "url": "https://nodejs.org/dist/v22.19.0/node-v22.19.0-win-x64.zip",
+  "sha256": "ea3fad0e67a991d8477d8c01344b56e69c676ccb733f065b22436994b1253f86"
+ },
+ {
+  "kind": "node",
+  "version": "22.20.0",
+  "url": "https://nodejs.org/dist/v22.20.0/node-v22.20.0-win-x64.zip",
+  "sha256": "bb819d6eb8f5bfda294bbc83a7e4ec6539da67c4233d54b0d655b9248b15e29d"
+ },
+ {
+  "kind": "node",
+  "version": "23.11.1",
+  "url": "https://nodejs.org/dist/v23.11.1/node-v23.11.1-win-x64.zip",
+  "sha256": "d22640060e1911efaede4ecc5820f94b613bc196868289cd34f56d46e4709b71"
+ },
+ {
+  "kind": "node",
+  "version": "24.4.1",
+  "url": "https://nodejs.org/dist/v24.4.1/node-v24.4.1-win-x64.zip",
+  "sha256": "0428a6ca7544df310de4ed12c10e84c0bc7c9022945dc16de22f7c0dc4893dd2"
+ },
+ {
+  "kind": "node",
+  "version": "24.5.0",
+  "url": "https://nodejs.org/dist/v24.5.0/node-v24.5.0-win-x64.zip",
+  "sha256": "c6a5714108caa81bc71e3859c18f449a8f456e275946c0d429e2d7120b03d20e"
+ },
+ {
+  "kind": "node",
+  "version": "25.0.0",
+  "url": "https://nodejs.org/dist/v25.0.0/node-v25.0.0-win-x64.zip",
+  "sha256": "4ef3c23b13360e90ef894a48b9ceec509b03ea7a9a4ce54055ce8a744a30333c"
+ },
+ {
+  "kind": "node",
+  "version": "26.15.1",
+  "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip",
+  "sha256": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
+ },
+ {
+  "kind": "conscrypt",
+  "version": "2.6.3",
+  "url": "https://repo1.maven.org/maven2/org/conscrypt/conscrypt-openjdk-uber/2.6.3/conscrypt-openjdk-uber-2.6.3.jar",
+  "sha256": "8c3ea0802656730e556331f63a00df381f42c5306ca91e10edce0af2d4597bcc"
+ },
+ {
+  "kind": "conscrypt",
+  "version": "2.7.0",
+  "url": "https://repo1.maven.org/maven2/org/conscrypt/conscrypt-openjdk-uber/2.7.0/conscrypt-openjdk-uber-2.7.0.jar",
+  "sha256": "a82c2efe7d75df6cb077cb72a3cbd9bb437fb9624d62b469013f10114b0cffa4"
+ },
+ {
+  "kind": "conscrypt",
+  "version": "2.10.0",
+  "url": "https://repo1.maven.org/maven2/org/conscrypt/conscrypt-openjdk-uber/2.10.0/conscrypt-openjdk-uber-2.10.0.jar",
+  "sha256": "69bf993353dd86d493b3bf07152aa124a5de0adad92bec11ee77c10f9d78e59b"
+ }
+]

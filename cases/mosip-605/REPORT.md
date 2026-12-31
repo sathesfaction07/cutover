@@ -89,3 +89,30 @@ Source: https://github.com/mosip/infra/issues/605
 - **mock-mds**: needs_info → connects: Java 21 meets the new settings.
 - **functional-tests**: needs_info → connects: Java 21 meets the new settings.
 - **mobileid-sdk**: breaks_on_some → breaks_on_some: Android 5 to 9 has TLS 1.3 off by default.
+
+## Is the connection quantum-safe?
+
+If the server offers the quantum-safe method `X25519MLKEM768` and keeps an older one as a fallback. Nothing fails when a program uses the older one, so nobody is told. As of 1 January 2027.
+
+### Connects, but not quantum-safe
+
+- **registration-client**: Java 11.0.8 offers only the older methods. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+- **android-registration-client**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 9 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+- **inji-wallet**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+- **print**: Java 21.0.13.1 offers only the older methods. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+- **onboarding**: Node 20.10.0 offers only the older methods. [Source](https://nodejs.org/dist/index.json)
+- **mobileid-sdk**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 5 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+
+### Needs a test
+
+- **compliance-toolkit-ui**: Android's in-app browser offers it only where it is kept up to date. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+
+### Needs an answer
+
+- **mock-mds**: It accepts Java 21. Not every version from there on offers it. Ask which is used. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+- **functional-tests**: It accepts Java 21. Not every version from there on offers it. Ask which is used. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+- **authentication-demo-ui**: It accepts Java 11. Not every version from there on offers it. Ask which is used. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+
+### Quantum-safe
+
+- **partner-portal**: Current browsers offer the quantum-safe method. [Source](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)

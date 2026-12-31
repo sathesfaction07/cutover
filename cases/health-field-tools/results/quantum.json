@@ -1,0 +1,168 @@
+{
+ "script": {
+  "odk-collect": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "dhis2-capture": {
+   "answer": "not_safe",
+   "reason": "It brings its own encryption library, Conscrypt 2.6.3, so Android's updates don't reach it. The quantum-safe method is the default from 2.7.0.",
+   "source": "https://github.com/google/conscrypt/releases/tag/2.7.0",
+   "own": {
+    "what": "conscrypt",
+    "version": "2.6.3",
+    "evidence": [
+     {
+      "file": "app/src/main/java/org/dhis2/data/server/SSLContextInitializer.kt",
+      "line": 19,
+      "quote": "Security.insertProviderAt(Conscrypt.newProvider(), 1)"
+     },
+     {
+      "file": "gradle/libs.versions.toml",
+      "line": 52,
+      "quote": "conscrypt = \"2.6.3\""
+     }
+    ]
+   }
+  },
+  "cht-android": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "cht-couch2pg": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "openmrs-sync2": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "pyodk": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "cht-user-management": {
+   "answer": "not_safe",
+   "reason": "Node 20.20.2 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "test-data-generator": {
+   "answer": "not_safe",
+   "reason": "Node 20.20.2 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "odk-central-frontend": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "odk-validate": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "javarosa": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  }
+ },
+ "agent": {
+  "odk-collect": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 8 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "dhis2-capture": {
+   "answer": "not_safe",
+   "reason": "It brings its own encryption library, Conscrypt 2.6.3, so Android's updates don't reach it. The quantum-safe method is the default from 2.7.0.",
+   "source": "https://github.com/google/conscrypt/releases/tag/2.7.0",
+   "own": {
+    "what": "conscrypt",
+    "version": "2.6.3",
+    "evidence": [
+     {
+      "file": "app/src/main/java/org/dhis2/data/server/SSLContextInitializer.kt",
+      "line": 19,
+      "quote": "Security.insertProviderAt(Conscrypt.newProvider(), 1)"
+     },
+     {
+      "file": "gradle/libs.versions.toml",
+      "line": 52,
+      "quote": "conscrypt = \"2.6.3\""
+     }
+    ]
+   }
+  },
+  "cht-android": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 5 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "cht-couch2pg": {
+   "answer": "not_safe",
+   "reason": "Node 10.24.1 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "openmrs-sync2": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 1.7. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "pyodk": {
+   "answer": "needs_test",
+   "reason": "There is no rule for this kind of program yet.",
+   "source": "",
+   "own": null
+  },
+  "cht-user-management": {
+   "answer": "not_safe",
+   "reason": "Node 20.20.2 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "test-data-generator": {
+   "answer": "not_safe",
+   "reason": "Node 20.20.2 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "odk-central-frontend": {
+   "answer": "safe",
+   "reason": "Current browsers offer the quantum-safe method.",
+   "source": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+   "own": null
+  },
+  "odk-validate": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "javarosa": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  }
+ }
+}

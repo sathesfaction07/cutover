@@ -72,3 +72,30 @@ Source: https://letsencrypt.org/docs/certificate-compatibility/
 - **cht-android**: breaks_on_some → breaks_on_some: Android 5 to 9 has TLS 1.3 off by default.
 - **cht-couch2pg**: needs_test → connects: Node 10.24.1 trusts the new root.
 - **openmrs-sync2**: needs_info → needs_info: It accepts Java 1.7.0, which has no TLS 1.3. Ask which is used.
+
+## Is the connection quantum-safe?
+
+If the server offers the quantum-safe method `X25519MLKEM768` and keeps an older one as a fallback. Nothing fails when a program uses the older one, so nobody is told. As of 1 January 2027.
+
+### Connects, but not quantum-safe
+
+- **odk-collect**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 8 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+- **dhis2-capture**: It brings its own encryption library, Conscrypt 2.6.3, so Android's updates don't reach it. The quantum-safe method is the default from 2.7.0. [Source](https://github.com/google/conscrypt/releases/tag/2.7.0)
+  - [app/src/main/java/org/dhis2/data/server/SSLContextInitializer.kt:19](https://github.com/dhis2/dhis2-android-capture-app/blob/1657a145a160f29e5a91775fe3bbf57d3c315ae9/app/src/main/java/org/dhis2/data/server/SSLContextInitializer.kt#L19): `Security.insertProviderAt(Conscrypt.newProvider(), 1)`
+  - [gradle/libs.versions.toml:52](https://github.com/dhis2/dhis2-android-capture-app/blob/1657a145a160f29e5a91775fe3bbf57d3c315ae9/gradle/libs.versions.toml#L52): `conscrypt = "2.6.3"`
+- **cht-android**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 5 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+- **cht-couch2pg**: Node 10.24.1 offers only the older methods. [Source](https://nodejs.org/dist/index.json)
+- **cht-user-management**: Node 20.20.2 offers only the older methods. [Source](https://nodejs.org/dist/index.json)
+- **test-data-generator**: Node 20.20.2 offers only the older methods. [Source](https://nodejs.org/dist/index.json)
+
+### Needs a test
+
+- **pyodk**: There is no rule for this kind of program yet.
+
+### Needs an answer
+
+- **openmrs-sync2**: It accepts Java 1.7. Not every version from there on offers it. Ask which is used. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+
+### Quantum-safe
+
+- **odk-central-frontend**: Current browsers offer the quantum-safe method. [Source](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)

@@ -179,5 +179,6 @@ def test_the_reports_match_the_saved_answers(name):
     lab = results / "lab.json"
     proofs = json.loads(lab.read_text("utf-8")) if lab.exists() else []
     answers = json.loads((results / "agent.json").read_text("utf-8"))
-    text = cli.report(json.loads((CASES / name / "case.json").read_text("utf-8")), answers, proofs)
+    second = json.loads((results / "quantum.json").read_text("utf-8"))["agent"]
+    text = cli.report(json.loads((CASES / name / "case.json").read_text("utf-8")), answers, proofs, second)
     assert text == (CASES / name / "REPORT.md").read_text("utf-8")

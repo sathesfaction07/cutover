@@ -1,0 +1,150 @@
+{
+ "script": {
+  "registration-client": {
+   "answer": "not_safe",
+   "reason": "Java 9.0.4 offers only the older methods.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "android-registration-client": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 9 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "inji-wallet": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "compliance-toolkit-ui": {
+   "answer": "needs_test",
+   "reason": "Android's in-app browser offers it only where it is kept up to date.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "mock-mds": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 21. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "functional-tests": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 21. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "authentication-demo-ui": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 11. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "print": {
+   "answer": "not_safe",
+   "reason": "Java 21.0.13.1 offers only the older methods.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "partner-portal": {
+   "answer": "safe",
+   "reason": "Current browsers offer the quantum-safe method.",
+   "source": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+   "own": null
+  },
+  "onboarding": {
+   "answer": "not_safe",
+   "reason": "Node 20.10.0 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "ble-verifier-sdk": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "mobileid-sdk": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  }
+ },
+ "agent": {
+  "registration-client": {
+   "answer": "not_safe",
+   "reason": "Java 11.0.8 offers only the older methods.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "android-registration-client": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 9 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "inji-wallet": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "compliance-toolkit-ui": {
+   "answer": "needs_test",
+   "reason": "Android's in-app browser offers it only where it is kept up to date.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "mock-mds": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 21. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "functional-tests": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 21. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "authentication-demo-ui": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 11. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "print": {
+   "answer": "not_safe",
+   "reason": "Java 21.0.13.1 offers only the older methods.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "partner-portal": {
+   "answer": "safe",
+   "reason": "Current browsers offer the quantum-safe method.",
+   "source": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+   "own": null
+  },
+  "onboarding": {
+   "answer": "not_safe",
+   "reason": "Node 20.10.0 offers only the older methods.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "ble-verifier-sdk": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "mobileid-sdk": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 5 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  }
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "script": {
+  "ha-android": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "jellyfin-tv": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "jellyfin-vue": {
+   "answer": "safe",
+   "reason": "Node 24.24.0 offers the quantum-safe method.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "jellyfin-mpv-shim": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "passwordless-java": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "passwordless-nodejs": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "ha-cli": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "passman-extension": {
+   "answer": "needs_info",
+   "reason": "How it connects is unknown.",
+   "source": "",
+   "own": null
+  },
+  "git-pull": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  }
+ },
+ "agent": {
+  "ha-android": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "jellyfin-tv": {
+   "answer": "not_safe",
+   "reason": "Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan.",
+   "source": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "own": null
+  },
+  "jellyfin-vue": {
+   "answer": "safe",
+   "reason": "Current browsers offer the quantum-safe method.",
+   "source": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+   "own": null
+  },
+  "jellyfin-mpv-shim": {
+   "answer": "needs_test",
+   "reason": "There is no rule for this kind of program yet.",
+   "source": "",
+   "own": null
+  },
+  "passwordless-java": {
+   "answer": "needs_info",
+   "reason": "It accepts Java 8. Not every version from there on offers it. Ask which is used.",
+   "source": "https://bugs.openjdk.org/browse/JDK-8377391",
+   "own": null
+  },
+  "passwordless-nodejs": {
+   "answer": "needs_info",
+   "reason": "It accepts Node 18.0. Not every version from there on offers it. Ask which is used.",
+   "source": "https://nodejs.org/dist/index.json",
+   "own": null
+  },
+  "ha-cli": {
+   "answer": "not_affected",
+   "reason": "It makes no connection to the server.",
+   "source": "",
+   "own": null
+  },
+  "passman-extension": {
+   "answer": "safe",
+   "reason": "Current browsers offer the quantum-safe method.",
+   "source": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+   "own": null
+  },
+  "git-pull": {
+   "answer": "needs_test",
+   "reason": "There is no rule for this kind of program yet.",
+   "source": "",
+   "own": null
+  }
+ }
+}

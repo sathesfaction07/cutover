@@ -63,3 +63,27 @@ Source: https://letsencrypt.org/docs/certificate-compatibility/
 - **jellyfin-tv**: breaks_on_some → breaks_on_some: Android 7 to 9 has TLS 1.3 off by default.
 - **passwordless-java**: needs_info → needs_info: It accepts Java 8, which has no TLS 1.3. Ask which is used.
 - **passwordless-nodejs**: needs_test → connects: Node 18.0 trusts the new root.
+
+## Is the connection quantum-safe?
+
+If the server offers the quantum-safe method `X25519MLKEM768` and keeps an older one as a fallback. Nothing fails when a program uses the older one, so nobody is told. As of 1 January 2027.
+
+### Connects, but not quantum-safe
+
+- **ha-android**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+- **jellyfin-tv**: Android doesn't offer it yet. Google plans it for Android 12 and later in January 2027. Android 7 to 11 isn't in that plan. [Source](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era)
+
+### Needs a test
+
+- **jellyfin-mpv-shim**: There is no rule for this kind of program yet.
+- **git-pull**: There is no rule for this kind of program yet.
+
+### Needs an answer
+
+- **passwordless-java**: It accepts Java 8. Not every version from there on offers it. Ask which is used. [Source](https://bugs.openjdk.org/browse/JDK-8377391)
+- **passwordless-nodejs**: It accepts Node 18.0. Not every version from there on offers it. Ask which is used. [Source](https://nodejs.org/dist/index.json)
+
+### Quantum-safe
+
+- **jellyfin-vue**: Current browsers offer the quantum-safe method. [Source](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)
+- **passman-extension**: Current browsers offer the quantum-safe method. [Source](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)

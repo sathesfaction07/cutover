@@ -1,4 +1,4 @@
-"""python -m cutover fetch|run|score|report CASE_DIR"""
+"""python -m cutover fetch|script|agent|quantum|score|report CASE_DIR"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import script
+from . import quantum, script
 from .agent import MODEL, Agent
 from .repo import Repo
 from .rules import Facts, Policy, decide
@@ -133,7 +133,35 @@ def what_if(case: dict, results: dict, **change) -> list[tuple[str, str, str]]:
     return out
 
 
-def report(case: dict, results: dict, proofs: list[dict]) -> str:
+def quantum_part(case: dict, answers: dict) -> list[str]:
+    """The report's second half: who is quantum-safe after the change, and who only thinks so."""
+    title = {
+        "not_safe": "Connects, but not quantum-safe", "needs_test": "Needs a test",
+        "needs_info": "Needs an answer", "safe": "Quantum-safe",
+    }  # fmt: skip
+    out = ["## Is the connection quantum-safe?", ""]
+    out += [
+        "If the server offers the quantum-safe method `X25519MLKEM768` and keeps an older one as a fallback. "
+    ]
+    out[-1] += "Nothing fails when a program uses the older one, so nobody is told. As of 1 January 2027."
+    out += [""]
+    for kind, name in title.items():
+        hits = [p for p in case["programs"] if answers.get(p["id"], {}).get("answer") == kind]
+        if not hits:
+            continue
+        out += [f"### {name}", ""]
+        for p in hits:
+            a = answers[p["id"]]
+            out += [f"- **{p['id']}**: {a['reason']}" + (f" [Source]({a['source']})" if a["source"] else "")]
+            for e in (a["own"] or {}).get("evidence", []):
+                path = f"{p.get('subdir', '')}/{e['file']}".strip("/")
+                url = f"https://github.com/{p['repo']}/blob/{p['commit']}/{path}#L{e['line']}"
+                out += [f"  - [{path}:{e['line']}]({url}): `{e['quote']}`"]
+        out += [""]
+    return out
+
+
+def report(case: dict, results: dict, proofs: list[dict], answers: dict | None = None) -> str:
     order = ["breaks", "breaks_on_some", "needs_test", "needs_info", "connects", "not_affected"]
     title = {
         "breaks": "Will be cut off", "breaks_on_some": "Cut off on some versions",
@@ -167,13 +195,15 @@ def report(case: dict, results: dict, proofs: list[dict]) -> str:
     if changes:
         out += ["## If the server also links to the older root (ISRG Root X1)", ""]
         out += [f"- **{i}**: {a} → {b}" for i, a, b in changes] + [""]
+    if answers:
+        out += quantum_part(case, answers)
     return "\n".join(out)
 
 
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="cutover", description=__doc__)
-    ap.add_argument("action", choices=["fetch", "script", "agent", "score", "report"])
+    ap.add_argument("action", choices=["fetch", "script", "agent", "quantum", "score", "report"])
     ap.add_argument("case", type=Path)
     ap.add_argument("--cache", type=Path, default=Path(os.environ.get("CUTOVER_CACHE", ".cache")))
     ap.add_argument("--name", default="", help="name of the result file")
@@ -187,6 +217,13 @@ def main(argv=None) -> int:
     elif a.action in ("script", "agent"):
         out = results / f"{a.name or a.action}.json"
         run(case, a.cache, a.action, out, a.pause, a.workers, a.model)
+    elif a.action == "quantum":
+        saved = {n: json.loads((results / f"{n}.json").read_text("utf-8")) for n in ("script", "agent")}
+        with ThreadPoolExecutor(6) as pool:
+            repos = dict(pool.map(lambda p: (p["id"], program_repo(p, a.cache)), case["programs"]))
+        out = {n: {i: quantum.answer(r[i], repos[i]) for i in repos} for n, r in saved.items()}
+        (results / "quantum.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), "utf-8")
+        print(quantum.score(case, out))
     elif a.action == "score":
         names = a.name.split(",") if a.name else ["script", "agent"]
         runs = {n: json.loads((results / f"{n}.json").read_text("utf-8")) for n in names}
@@ -195,7 +232,9 @@ def main(argv=None) -> int:
         res = json.loads((results / f"{a.name or 'agent'}.json").read_text("utf-8"))
         lab = results / "lab.json"
         proofs = json.loads(lab.read_text("utf-8")) if lab.exists() else []
-        (a.case / "REPORT.md").write_text(report(case, res, proofs), "utf-8")
+        second = results / "quantum.json"
+        answers = json.loads(second.read_text("utf-8"))["agent"] if second.exists() else None
+        (a.case / "REPORT.md").write_text(report(case, res, proofs, answers), "utf-8")
         print("wrote", a.case / "REPORT.md")
     return 0
 
