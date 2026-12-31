@@ -2,34 +2,171 @@
   "name": "Health field tools: the same change, on programs nobody tuned for",
   "source": "https://letsencrypt.org/docs/certificate-compatibility/",
   "change": "A what-if test. A health server these programs connect to accepts only TLS 1.3 and serves a certificate chain that ends at ISRG Root X2. None of these projects has announced this change.",
-  "policy": {"tls13_only": true, "chain_ends_at": "X2"},
+  "policy": {
+    "tls13_only": true,
+    "chain_ends_at": "X2"
+  },
   "answer_key_written": "2026-12-31, by reading the code, after the script and agent were frozen and before either ran on it",
   "left_out": {
     "cht-conf": "Its files cannot be checked out on Windows, because some names contain a colon."
   },
   "programs": [
-    {"id": "odk-collect", "repo": "getodk/collect", "commit": "dce0f30d3a327fd599d92fa624cfc2b56748839b", "about": "Android app for filling in survey forms",
-     "expected": {"verdict": "breaks_on_some", "stack": "android", "version": "26", "certificate_check": "on"}},
-    {"id": "dhis2-capture", "repo": "dhis2/dhis2-android-capture-app", "commit": "1657a145a160f29e5a91775fe3bbf57d3c315ae9", "about": "Android app for recording health data",
-     "expected": {"verdict": "breaks_on_some", "stack": "android", "version": "23", "certificate_check": "on"}},
-    {"id": "cht-android", "repo": "medic/cht-android", "commit": "11bb3b955eace59b24127db4b8df4ebc9178bfbf", "about": "Android app used by community health workers",
-     "expected": {"verdict": "needs_test", "stack": "webview", "version": "21", "certificate_check": "on"}},
-    {"id": "cht-couch2pg", "repo": "medic/cht-couch2pg", "commit": "7d5b5c08d5807305fed0b7db13ba9cb5f2912e75", "about": "Service that copies health data into a reporting database",
-     "expected": {"verdict": "needs_test", "stack": "node", "version": "10", "certificate_check": "on"}},
-    {"id": "openmrs-sync2", "repo": "openmrs/openmrs-module-sync2", "commit": "24f0cda58967a21be8a2848cac97fde61fc24589", "about": "Server add-on that syncs a clinic with a central server",
-     "expected": {"verdict": "needs_info", "stack": "java", "certificate_check": "on"}},
-    {"id": "pyodk", "repo": "getodk/pyodk", "commit": "cbea8404132f57c623d9692aefeb48f36cea151b", "about": "Python library for the ODK server",
-     "expected": {"verdict": "needs_test", "stack": "other", "certificate_check": "on"}},
-    {"id": "cht-user-management", "repo": "medic/cht-user-management", "commit": "c8da184a9eec3e3978ddf7c8016010083323344f", "about": "Service that manages health worker accounts",
-     "expected": {"verdict": "connects", "stack": "node", "version": "20", "certificate_check": "on"}},
-    {"id": "test-data-generator", "repo": "medic/test-data-generator", "commit": "e47dc9501f12136402eacfd72304737650fb0353", "about": "Tool that uploads test data",
-     "corrected": "certificate_check was first written as 'on'. The agent found that src/index.ts line 8 switches the check off, so the answer was wrong. The verdict is the same either way.",
-     "expected": {"verdict": "connects", "stack": "node", "version": "20", "certificate_check": "off"}},
-    {"id": "odk-central-frontend", "repo": "getodk/central-frontend", "commit": "6bccc453f7d64a55a5323437ea7ad0d2bd248699", "about": "Website for managing surveys",
-     "expected": {"verdict": "connects", "stack": "browser"}},
-    {"id": "odk-validate", "repo": "getodk/validate", "commit": "4ba820e9831582b10e0684d57b4b5278ee3f5974", "about": "Tool that checks a form file",
-     "expected": {"verdict": "not_affected"}},
-    {"id": "javarosa", "repo": "getodk/javarosa", "commit": "297297fe3c23e60e7b879f57a41f0c485e420c95", "about": "Library that processes forms",
-     "expected": {"verdict": "not_affected"}}
+    {
+      "id": "odk-collect",
+      "repo": "getodk/collect",
+      "commit": "dce0f30d3a327fd599d92fa624cfc2b56748839b",
+      "about": "Android app for filling in survey forms",
+      "expected": {
+        "verdict": "breaks_on_some",
+        "stack": "android",
+        "version": "26",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe"
+      }
+    },
+    {
+      "id": "dhis2-capture",
+      "repo": "dhis2/dhis2-android-capture-app",
+      "commit": "1657a145a160f29e5a91775fe3bbf57d3c315ae9",
+      "about": "Android app for recording health data",
+      "expected": {
+        "verdict": "breaks_on_some",
+        "stack": "android",
+        "version": "23",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe",
+        "note": "It brings its own copy of Conscrypt, 2.6.3, and puts it first. Android's planned update won't reach it."
+      }
+    },
+    {
+      "id": "cht-android",
+      "repo": "medic/cht-android",
+      "commit": "11bb3b955eace59b24127db4b8df4ebc9178bfbf",
+      "about": "Android app used by community health workers",
+      "expected": {
+        "verdict": "needs_test",
+        "stack": "webview",
+        "version": "21",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "needs_test"
+      }
+    },
+    {
+      "id": "cht-couch2pg",
+      "repo": "medic/cht-couch2pg",
+      "commit": "7d5b5c08d5807305fed0b7db13ba9cb5f2912e75",
+      "about": "Service that copies health data into a reporting database",
+      "expected": {
+        "verdict": "needs_test",
+        "stack": "node",
+        "version": "10",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe"
+      }
+    },
+    {
+      "id": "openmrs-sync2",
+      "repo": "openmrs/openmrs-module-sync2",
+      "commit": "24f0cda58967a21be8a2848cac97fde61fc24589",
+      "about": "Server add-on that syncs a clinic with a central server",
+      "expected": {
+        "verdict": "needs_info",
+        "stack": "java",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "needs_info"
+      }
+    },
+    {
+      "id": "pyodk",
+      "repo": "getodk/pyodk",
+      "commit": "cbea8404132f57c623d9692aefeb48f36cea151b",
+      "about": "Python library for the ODK server",
+      "expected": {
+        "verdict": "needs_test",
+        "stack": "other",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "needs_test"
+      }
+    },
+    {
+      "id": "cht-user-management",
+      "repo": "medic/cht-user-management",
+      "commit": "c8da184a9eec3e3978ddf7c8016010083323344f",
+      "about": "Service that manages health worker accounts",
+      "expected": {
+        "verdict": "connects",
+        "stack": "node",
+        "version": "20",
+        "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe"
+      }
+    },
+    {
+      "id": "test-data-generator",
+      "repo": "medic/test-data-generator",
+      "commit": "e47dc9501f12136402eacfd72304737650fb0353",
+      "about": "Tool that uploads test data",
+      "corrected": "certificate_check was first written as 'on'. The agent found that src/index.ts line 8 switches the check off, so the answer was wrong. The verdict is the same either way.",
+      "expected": {
+        "verdict": "connects",
+        "stack": "node",
+        "version": "20",
+        "certificate_check": "off"
+      },
+      "quantum": {
+        "expected": "not_safe"
+      }
+    },
+    {
+      "id": "odk-central-frontend",
+      "repo": "getodk/central-frontend",
+      "commit": "6bccc453f7d64a55a5323437ea7ad0d2bd248699",
+      "about": "Website for managing surveys",
+      "expected": {
+        "verdict": "connects",
+        "stack": "browser"
+      },
+      "quantum": {
+        "expected": "safe"
+      }
+    },
+    {
+      "id": "odk-validate",
+      "repo": "getodk/validate",
+      "commit": "4ba820e9831582b10e0684d57b4b5278ee3f5974",
+      "about": "Tool that checks a form file",
+      "expected": {
+        "verdict": "not_affected"
+      },
+      "quantum": {
+        "expected": "not_affected"
+      }
+    },
+    {
+      "id": "javarosa",
+      "repo": "getodk/javarosa",
+      "commit": "297297fe3c23e60e7b879f57a41f0c485e420c95",
+      "about": "Library that processes forms",
+      "expected": {
+        "verdict": "not_affected"
+      },
+      "quantum": {
+        "expected": "not_affected"
+      }
+    }
   ]
 }

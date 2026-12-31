@@ -21,6 +21,9 @@
         "stack": "android",
         "version": "24",
         "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe"
       }
     },
     {
@@ -33,6 +36,9 @@
         "stack": "android",
         "version": "24",
         "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "not_safe"
       }
     },
     {
@@ -43,6 +49,9 @@
       "expected": {
         "verdict": "connects",
         "stack": "browser"
+      },
+      "quantum": {
+        "expected": "safe"
       }
     },
     {
@@ -53,6 +62,9 @@
       "expected": {
         "verdict": "needs_test",
         "stack": "other"
+      },
+      "quantum": {
+        "expected": "needs_test"
       }
     },
     {
@@ -65,6 +77,9 @@
         "stack": "java",
         "version": "8",
         "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "needs_info"
       }
     },
     {
@@ -77,6 +92,9 @@
         "stack": "node",
         "version": "18",
         "certificate_check": "on"
+      },
+      "quantum": {
+        "expected": "needs_info"
       }
     },
     {
@@ -86,6 +104,9 @@
       "about": "Command line tool that runs on the home server itself",
       "expected": {
         "verdict": "not_affected"
+      },
+      "quantum": {
+        "expected": "not_affected"
       }
     },
     {
@@ -96,6 +117,9 @@
       "expected": {
         "verdict": "connects",
         "stack": "browser"
+      },
+      "quantum": {
+        "expected": "safe"
       }
     },
     {
@@ -106,6 +130,9 @@
       "expected": {
         "verdict": "needs_test",
         "stack": "other"
+      },
+      "quantum": {
+        "expected": "needs_test"
       }
     }
   ]
