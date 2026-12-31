@@ -35,5 +35,5 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o jre.zip "https://cdn.azul.com/zulu/bin/$JRE.zip"
           echo "$JRE_SHA256 *jre.zip" | sha256sum -c
-          unzip -q jre.zip
+          python -m zipfile -e jre.zip .
       - run: python lab/run_lab.py --jre "$JRE" --out lab-result.json
