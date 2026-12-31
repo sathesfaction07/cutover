@@ -41,15 +41,16 @@ The agent is compared with a plain script that uses fixed patterns. Both use the
 | Programs | Script | Agent |
 |:--|:--|:--|
 | MOSIP: 12 programs both were built on | 10 of 12 | 12 of 12 |
-| **Unseen: the 16 programs both have finished** | **4 of 16** | **15 of 16** |
+| **Unseen: 20 programs neither was built on** | **7 of 20** | **19 of 20** |
 
 The script works on code it was written for and fails on code it wasn't. Its worst mistakes said "not affected" about programs that do connect. The agent made none of those here.
 
 Please read these before quoting the numbers:
 
-- **Four unseen programs have no agent result yet**, because the day's free requests ran out. The script got 3 of those 4 right, so it stands at 7 of 20.
+- Four of the unseen programs ran later the same day, because the day's free requests ran out. The agent was unchanged.
 - The agent's one miss is `cht-android`. It uses both Android's in-app browser and a direct connection. The answer key counts the first and the agent reported the second.
 - **Two MOSIP answers were corrected** after the agent's evidence showed the key was wrong. Both are marked in `case.json`. The first keys gave the script 12 of 12.
+- **One fact in an unseen key was also corrected** (`test-data-generator` switches its certificate check off). It changed no verdict, so it moved neither score.
 - The agent was redesigned twice using the MOSIP programs, then frozen before the unseen sets ran. The author had read the health programs before the final redesign, but not the home and media ones. On those 9, the script got 2 and the agent 9.
 - One final step, reading exact versions from quoted lines, was applied to the saved MOSIP results without running the model again. It moved the agent from 11 to 12.
 - It is one run per program, with a small sample and answer keys written by one author.

@@ -271,5 +271,158 @@
    "1 read_file {\"file\": \"src/lib/cht-session.ts\"}",
    "2 submit_facts {\"connects\": true, \"certificate_check\": \"on\", \"version_kind\": \"exact\", \"version\": \"20.20.2\", \"evidence\": [{\"quote\": \"this.axiosInstance = axios.create({\\n      "
   ]
+ },
+ "test-data-generator": {
+  "verdict": "connects",
+  "reason": "Node 20.20.2 trusts the new root.",
+  "source": "https://github.com/nodejs/node/blob/v20.0.0/tools/certdata.txt",
+  "facts": {
+   "connects": true,
+   "stack": "node",
+   "version": "20.20.2",
+   "version_kind": "exact",
+   "certificate_check": "off",
+   "evidence": [
+    {
+     "file": "src/doc-writer.ts",
+     "quote": "const response = await fetch(path, {",
+     "line": 13,
+     "shows": "The program makes HTTPS connections using fetch."
+    },
+    {
+     "line": 8,
+     "quote": "process.env.NODE_TLS_REJECT_UNAUTHORIZED = String(0); // allow self-signed certificates",
+     "file": "src/index.ts",
+     "shows": "The program disables certificate validation."
+    },
+    {
+     "file": "Dockerfile",
+     "shows": "The runtime is Node.js.",
+     "line": 1,
+     "quote": "FROM node:20-slim"
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 read_file {\"file\": \"src/index.ts\"}",
+   "1 read_file {\"file\": \"src/doc-writer.ts\"}",
+   "2 image_version {\"image\": \"node:20-slim\"}",
+   "3 submit_facts {\"connects\": true, \"evidence\": [{\"file\": \"src/doc-writer.ts\", \"quote\": \"const response = await fetch(path, {\", \"line\": 13, \"shows\": \"The program makes HTTPS con"
+  ]
+ },
+ "odk-central-frontend": {
+  "verdict": "connects",
+  "reason": "Current browsers trust the new root.",
+  "source": "https://letsencrypt.org/docs/certificate-compatibility/",
+  "facts": {
+   "connects": true,
+   "stack": "browser",
+   "version": "26.13.1",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "line": 26,
+     "file": "apps/central/src/main.js",
+     "shows": "The program makes HTTPS connections using fetch.",
+     "quote": "const { sentryDsn } = await fetch('/client-config.json')"
+    },
+    {
+     "shows": "The program uses axios for HTTP requests.",
+     "quote": "import axios from 'axios';",
+     "file": "apps/central/src/container.js",
+     "line": 12
+    },
+    {
+     "file": "package.json",
+     "quote": "\"node\": \"26.13.1\",",
+     "line": 10,
+     "shows": "The runtime version is Node.js 26.13.1."
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 4,
+  "steps": [
+   "0 read_file {\"file\": \"package.json\"}",
+   "1 read_file {\"file\": \"apps/central/src/main.js\"}",
+   "2 read_file {\"file\": \"apps/central/src/container.js\"}",
+   "3 submit_facts {\"connects\": true, \"certificate_check\": \"on\", \"version_kind\": \"minimum\", \"version\": \"26.13.1\", \"evidence\": [{\"line\": 26, \"file\": \"apps/central/src/main.js\", \"sh"
+  ]
+ },
+ "odk-validate": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "17.0.21.1",
+   "version_kind": "exact",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "quote": "ODK Validate is a desktop Java application for confirming that a form is compliant with the [ODK XForms spec](http://opendatakit.github.io/xforms-spec).",
+     "line": 5,
+     "shows": "The program is a desktop Java application for local form validation.",
+     "file": "README.md"
+    },
+    {
+     "quote": "languageVersion = JavaLanguageVersion.of(17)",
+     "shows": "The program uses Java 17.",
+     "file": "build.gradle",
+     "line": 28
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 5,
+  "steps": [
+   "0 list_files {\"pattern\": \"src/org/opendatakit/validate/*.java\"}",
+   "1 search {\"regex\": \"(http|https|URL|URLConnection|Socket|HttpClient|connect)\"}",
+   "2 read_file {\"file\": \"src/org/opendatakit/validate/FormValidator.java\"}",
+   "3 search {\"regex\": \"(new URL|openConnection|HttpClient|HttpURLConnection)\"}",
+   "4 submit_facts {\"stack\": \"none\", \"certificate_check\": \"on\", \"connects\": false, \"version_kind\": \"exact\", \"version\": \"17.0.21.1\", \"evidence\": [{\"quote\": \"ODK Validate is a deskt"
+  ]
+ },
+ "javarosa": {
+  "verdict": "not_affected",
+  "reason": "It makes no connection to the server.",
+  "source": "",
+  "facts": {
+   "connects": false,
+   "stack": "none",
+   "version": "17",
+   "version_kind": "minimum",
+   "certificate_check": "on",
+   "evidence": [
+    {
+     "shows": "The program is a library, not an application that makes network connections.",
+     "quote": "JavaRosa is a Java library for rendering forms that are compliant with [ODK XForms spec](http://getodk.github.io/xforms-spec). It is at the heart of many of the ODK tools.",
+     "line": 7,
+     "file": "README.md"
+    },
+    {
+     "file": "CONTRIBUTING.md",
+     "quote": "JavaRosa is used primarily as a dependency for Android apps, and its main client is [ODK Collect](http://github.com/getodk/collect).",
+     "line": 6,
+     "shows": "The program is a dependency for other apps."
+    }
+   ]
+  },
+  "problems": [],
+  "model_calls": 8,
+  "steps": [
+   "0 list_files {\"pattern\": \"src/main/java/**/*.java\"}",
+   "1 search {\"regex\": \"(URL|HttpURLConnection|HttpClient|HttpsURLConnection|Socket|SSLSocket)\"}",
+   "2 search {\"regex\": \"(http|https)://\"}",
+   "3 search {\"regex\": \"(import java\\\\.net|import javax\\\\.net|import org\\\\.apache\\\\.http)\"}",
+   "4 read_file {\"file\": \"src/jmh/java/org/javarosa/benchmarks/BenchmarkUtils.java\"}",
+   "5 search {\"regex\": \"(java\\\\.net|javax\\\\.net|org\\\\.apache\\\\.http)\"}",
+   "6 search {\"regex\": \"(import|package)\"}",
+   "7 submit_facts {\"version_kind\": \"minimum\", \"version\": \"17\", \"connects\": false, \"stack\": \"none\", \"certificate_check\": \"on\", \"evidence\": [{\"shows\": \"The program is a library, no"
+  ]
  }
 }

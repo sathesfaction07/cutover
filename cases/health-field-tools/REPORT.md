@@ -45,6 +45,26 @@ Source: https://letsencrypt.org/docs/certificate-compatibility/
 - [src/lib/cht-session.ts:45](https://github.com/medic/cht-user-management/blob/c8da184a9eec3e3978ddf7c8016010083323344f/src/lib/cht-session.ts#L45): `this.axiosInstance = axios.create({ baseURL: ChtSession.createUrl(creationDetails.authInfo, ''), headers: { Cookie: creationDetails.sessionT`
 - [Dockerfile:1](https://github.com/medic/cht-user-management/blob/c8da184a9eec3e3978ddf7c8016010083323344f/Dockerfile#L1): `FROM node:20-alpine`
 
+**test-data-generator** (Tool that uploads test data): Node 20.20.2 trusts the new root.
+- [src/doc-writer.ts:13](https://github.com/medic/test-data-generator/blob/e47dc9501f12136402eacfd72304737650fb0353/src/doc-writer.ts#L13): `const response = await fetch(path, {`
+- [src/index.ts:8](https://github.com/medic/test-data-generator/blob/e47dc9501f12136402eacfd72304737650fb0353/src/index.ts#L8): `process.env.NODE_TLS_REJECT_UNAUTHORIZED = String(0); // allow self-signed certificates`
+- [Dockerfile:1](https://github.com/medic/test-data-generator/blob/e47dc9501f12136402eacfd72304737650fb0353/Dockerfile#L1): `FROM node:20-slim`
+
+**odk-central-frontend** (Website for managing surveys): Current browsers trust the new root.
+- [apps/central/src/main.js:26](https://github.com/getodk/central-frontend/blob/6bccc453f7d64a55a5323437ea7ad0d2bd248699/apps/central/src/main.js#L26): `const { sentryDsn } = await fetch('/client-config.json')`
+- [apps/central/src/container.js:12](https://github.com/getodk/central-frontend/blob/6bccc453f7d64a55a5323437ea7ad0d2bd248699/apps/central/src/container.js#L12): `import axios from 'axios';`
+- [package.json:10](https://github.com/getodk/central-frontend/blob/6bccc453f7d64a55a5323437ea7ad0d2bd248699/package.json#L10): `"node": "26.13.1",`
+
+## Not affected
+
+**odk-validate** (Tool that checks a form file): It makes no connection to the server.
+- [README.md:5](https://github.com/getodk/validate/blob/4ba820e9831582b10e0684d57b4b5278ee3f5974/README.md#L5): `ODK Validate is a desktop Java application for confirming that a form is compliant with the [ODK XForms spec](http://opendatakit.github.io/x`
+- [build.gradle:28](https://github.com/getodk/validate/blob/4ba820e9831582b10e0684d57b4b5278ee3f5974/build.gradle#L28): `languageVersion = JavaLanguageVersion.of(17)`
+
+**javarosa** (Library that processes forms): It makes no connection to the server.
+- [README.md:7](https://github.com/getodk/javarosa/blob/297297fe3c23e60e7b879f57a41f0c485e420c95/README.md#L7): `JavaRosa is a Java library for rendering forms that are compliant with [ODK XForms spec](http://getodk.github.io/xforms-spec). It is at the `
+- [CONTRIBUTING.md:6](https://github.com/getodk/javarosa/blob/297297fe3c23e60e7b879f57a41f0c485e420c95/CONTRIBUTING.md#L6): `JavaRosa is used primarily as a dependency for Android apps, and its main client is [ODK Collect](http://github.com/getodk/collect).`
+
 ## If the server also links to the older root (ISRG Root X1)
 
 - **odk-collect**: breaks_on_some → breaks_on_some: Android 8 to 9 has TLS 1.3 off by default.
