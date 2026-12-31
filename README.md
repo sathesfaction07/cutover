@@ -1,15 +1,67 @@
 # Cutover
 
-[![test](https://github.com/sathesfaction07/cutover/actions/workflows/test.yml/badge.svg)](https://github.com/sathesfaction07/cutover/actions/workflows/test.yml)
+## In plain words
 
-**You're about to change your server's encryption settings. Which programs will stop connecting?**
+A website's owner switches to newer, stronger encryption. Browsers cope. But other programs connect to the same server: a
+desktop app in an office, an app on an older tablet. Some of them will stop connecting, and the owner has to know which ones
+before the switch.
 
-Cutover reads the public code of each program that connects to a server and works out whether it will survive the change. It gives a verdict for each one, with the lines of code behind it.
+- **Why it matters:** on 4 December 2026, India's cyber security agency [advised website operators](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063)
+  to move to newer encryption, and to test before a large rollout. [MOSIP](https://github.com/mosip/infra/issues/605),
+  an open-source national ID platform, is making this kind of change. As of 31 December 2026, one unticked item was to list
+  the programs that aren't browsers and confirm that they will still work.
+- **Why the usual fix isn't enough:** a script that searches the code for known patterns does well on code it was written
+  for. On 20 programs it wasn't written for, it got 7 right. Its worst mistakes said "not affected" about programs that do
+  connect.
+- **What this does:** an AI agent reads each program's code and reports facts, each with the line it came from. Code checks
+  that the line is really there, and fixed rules decide. The AI never decides. When the code can't settle it, the answer is
+  what to test or whom to ask.
+- **Result:** 19 of the same 20 right. For MOSIP's plan, it found that their desktop registration app can't connect. I ran
+  the exact Java version that app ships with, which confirmed it and showed a fix.
+- **Why a forward deployed engineer:** the question fits on one line of a checklist, and the answer is spread over a dozen
+  programs. Someone has to read them, test what matters, and hand back a fix the team can use.
 
-## The real problem
+## See it work
 
-- On 4 December 2026, [CERT-In advised website operators](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063) to move to TLS 1.3, stronger certificates and quantum-safe key exchange, and to test before a large rollout.
-- [MOSIP](https://github.com/mosip/infra/issues/605), an open-source national ID platform, is making this kind of change. As of 31 December 2026, one unticked item was to list the non-browser programs that connect and confirm that they will still work.
+Three real programs, judged by a plain script that searches the code for known patterns, and by Cutover.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/demo/demo-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/demo/demo-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo/demo-dark-wide.svg">
+  <img src="docs/demo/demo-light-wide.svg" width="860" alt="Cutover demo: which programs stop connecting when a server changes its encryption. The same scenes are written out below.">
+</picture>
+
+<details>
+<summary>Read the demo as text</summary>
+
+**1. A desktop app.** MOSIP’s Windows app for registering people: Will it still connect after the change?
+
+- *A plain script:* Picks up Java 9.0.4 from a setup script. It can’t connect. **✓ Right, but it named the wrong Java version.**
+- *With Cutover:* Finds the Java the app ships with: 11.0.8. A lab test then runs that exact Java. It can’t connect. **✓ Confirmed by the test, which also showed a fix.**
+
+**2. An app it had never seen.** Jellyfin’s Android TV app: Will it still connect after the change?
+
+- *A plain script:* Knows some ways of connecting, not this one. “It makes no connection to the server.” **✗ Wrong. It does connect.**
+- *With Cutover:* Finds the line that opens the connection. Code checks that the line is there. “Android 7 to 13 does not trust the new root.” **✓ Right: older versions will be cut off.**
+
+**3. The one it got wrong.** An Android app for community health workers: Will it still connect after the change?
+
+- *A plain script:* “It makes no connection to the server.” **✗ Wrong. It does connect.**
+- *With Cutover:* Finds one of the app’s two ways of connecting. “Android 5 to 13 does not trust the new root.” **✗ Too sure. The other way needs a test on real devices.**
+
+20 programs neither was built on: 7 right (A plain script), 19 right (With Cutover). One run each, on real programs. For these 20 the change is a what-if: none of the projects has announced it.
+
+These are saved results on real public programs, shortened: [MOSIP](cases/mosip-605/results), [home and media](cases/home-and-media/results), [health](cases/health-field-tools/results). MOSIP hasn't confirmed the finding yet.
+
+</details>
+
+## For engineers
+
+Cutover reads the public code of each program that connects to a server and works out whether it will survive a TLS change:
+TLS 1.3 only, or a new certificate root. It gives a verdict for each one, with the lines of code behind it.
+
+[Full MOSIP report](cases/mosip-605/REPORT.md) · [Engagement readout](ENGAGEMENT.md)
 
 ## What it found
 
@@ -23,8 +75,6 @@ On MOSIP's planned certificate chain:
 The desktop app's Java handles the new encryption settings. Only the new certificate root (ISRG Root X2) stops it. **Fix:** leave out one certificate option, so the chain also links to the older root. The same Java then connects, and the server keeps its stronger key.
 
 The 1.3 beta of the desktop app ships Java 21.0.3, which trusts the new root by Let's Encrypt's list.
-
-Full report: [cases/mosip-605/REPORT.md](cases/mosip-605/REPORT.md)
 
 The finding was [posted on MOSIP's issue](https://github.com/mosip/infra/issues/605#issuecomment-8250277554) on 31 December 2026. They have not confirmed it yet.
 
