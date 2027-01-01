@@ -46,3 +46,10 @@ searches look for that first.
   same person as the rules. It shows whether the facts are good enough for a second question. The first mark is the real test.
 - Android phones aren't tested here.
 - The rules hold for the versions known on 1 January 2027. Android's answer is due to change this month.
+
+## Results (1 January 2027)
+
+| Pass mark | Result |
+|:--|:--|
+| Every prediction about a real program right | Met. 6 of 6 on one computer ([answers](../lab/quantum-first-run.json)), then [19 of 19](https://github.com/sathesfaction07/cutover/actions/runs/53065802863) on GitHub |
+| At least 30 of 32 programs match the key, and none wrongly called safe | Met. 31 of 32, none wrongly called safe. The miss is `cht-android`, as expected. The plain script got 20 |

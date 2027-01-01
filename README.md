@@ -88,7 +88,7 @@ Quantum-safe here means the key exchange `X25519MLKEM768`, offered with no setti
 
 | Program | What happens | Fix |
 |:--|:--|:--|
-| DHIS2's Android app for health records | Not quantum-safe, and Android's planned update won't reach it. The app brings its own encryption library, Conscrypt 2.6.3 | Conscrypt [2.7.0 or later](https://github.com/google/conscrypt/releases/tag/2.7.0), which has it on by default. Not tested in the app |
+| DHIS2's Android app for health records | Not quantum-safe, and Android's planned update won't reach it. The app brings its own encryption library, Conscrypt 2.6.3 | Conscrypt [2.7.0 or later](https://github.com/google/conscrypt/releases/tag/2.7.0), which has it on by default. In the lab, 2.6.3 used the older method and 2.7.0 the quantum-safe one, on desktop Java. Not tested in the app |
 | 6 other Android apps and libraries | Not yet. [Google plans it](https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era) for Android 12 and later in January 2027 | None needed on Android 12 and later once the update arrives |
 | 4 programs that **pass the first check** | They connect, and quietly use the older method: MOSIP's `print` and `onboarding`, and two health tools | Java 21.0.14, not released yet. Node 22.20 or 24.5 |
 
@@ -141,6 +141,9 @@ one right.
 | Run | Right |
 |:--|:--|
 | The Java MOSIP's desktop app ships with, Java 17, Node 22, and Python with OpenSSL 3.0 and 3.5 | [6 of 6](lab/quantum-first-run.json) |
+| On GitHub's computers: [19 exact versions](lab/runtimes.json) of Java, Node and Conscrypt, from just before and just after the change where both are out | [19 of 19](https://github.com/sathesfaction07/cutover/actions/runs/53065802863) |
+
+Two Java versions in the rules, 17.0.23 and 21.0.14, aren't out yet, so their "yes" is untested. Each version ran once in this test.
 
 ## Run it
 
